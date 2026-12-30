@@ -6796,13 +6796,13 @@ const DATA={
   ]
  ],
  "apps": []
-}; const nativeSite=false;const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}; const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const paths={overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',calendar:'M3 7q0-2 2-2h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2zM7 3v4m10-4v4M3 10h18M7 14h1m4 0h1m4 0h.1M7 17h1m4 0h1',chart:'M3 19l5-6 4 3 8-10m-6 0h6v6',skills:'M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5',folder:'M3 6q0-2 2-2h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2zM3 10h18',book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',brief:'M3 9q0-2 2-2h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2zM8 7V4h8v3M3 12q9 4 18 0M12 13v3',chat:'M21 11a9 8 0 0 1-13 7.2L3 20l1.4-4.6A9 8 0 1 1 21 11M8 11h.1m4 0h.1m4 0h.1',timer:'M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 6V2m-3 0h6M18 8l2-2m-8 8 3-4',time:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',settings:'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',play:'M6 4v16l13-8z',stop:'M5 5h14v14H5z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',check:'m5 12 4 4L19 6',checklist:'M9 4H5v17h14V4h-4M9 2h6v4H9zM8 13l3 3 5-6',target:'M20 11a8.5 8.5 0 1 1-7-7m3 8a4 4 0 1 1-4-4m0 4 6-6m-1 1V4l3-2v3h3l-3 2z',flame:'M10 21C1 17 6 9 9 8q-1 3 2 4 4-5 1-10c7 4 12 15 2 19q3-4-2-7-4 4-2 7Z',close:'M6 6l12 12M6 18 18 6',menu:'M3 5h18M3 12h18M3 19h18',edit:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4',more:'M6 12h.1M12 12h.1m5.9 0h.1',plus:'M5 12h14M12 5v14',history:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2',link:'M10 14a4 4 0 0 0 6 0l4-4a4.2 4.2 0 1 0-6-6l-2 2M14 10a4 4 0 0 0-6 0l-4 4a4.2 4.2 0 1 0 6 6l2-2',circle:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M8 12l3 3 5-6'};
 function ic(n,s=18){return `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="${['pause','stop','play'].includes(n)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[n]}"/></svg>`}
 const nav=[['Dashboard','overview'],['Daily plan','calendar'],['Skills','skills'],['Projects','folder'],['Toolkit','book'],['Weekly review','chart'],['Session log','history'],['Interview prep','chat'],['Applications','brief'],['Assessment','checklist'],['Settings','settings']];
 const brand=`<div class="brand"><span class="logo"><svg viewBox="0 0 32 32"><path d="M2 9 16 2l14 7-14 7z" fill="white"/><path d="m2 16 5-2.5 9 4.5 9-4.5 5 2.5-14 7z" fill="#a0f9d5"/><path d="m2 23 5-2.5 9 4.5 9-4.5 5 2.5-14 7z" fill="#54d2ac"/></svg></span>Studylog</div>`;
-const btn=(t,action,cls='',icon='',alt='')=>`<button type="button" class="${cls}" onclick="${action}" ${alt?'aria-label="'+esc(alt)+'" title="'+esc(alt)+'"':''}>${icon?ic(icon):''}${t}</button>`;
+const btn=(t,action,cls='',icon='',alt='')=>`<button type="button" class="${cls}" data-action="${action}" ${alt?'aria-label="'+esc(alt)+'" title="'+esc(alt)+'"':''}>${icon?ic(icon):''}${t}</button>`;
 const opt=(a,v)=>a.map((t,i)=>`<option value="${esc(t)}" ${t==v?'selected':''}>${esc(t)}</option>`).join('');
 const link=(txt,url,cl='')=>/^https?:\/\//i.test(url)?`<a class="${cl}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${ic('book')} ${esc(txt)}</a>`:'';
 const pad=n=>String(n).padStart(2,'0'),sum=a=>a.reduce((a,b)=>a+b,0),pct=n=>+(n*100).toFixed(1)+'%',clock=s=>[Math.floor(s/3600),Math.floor(s/60)%60,Math.floor(s%60)].map(pad).join(':'),hrs=s=>s<60&&s>0?Math.floor(s)+'s':Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m';
@@ -6810,7 +6810,7 @@ const today=(d=Date.now())=>new Date(d-new Date(d).getTimezoneOffset()*60000).to
 const guestKey='studylog-public-guest-v1';
 let accountReady=false,account=null, cloud=null, hosted=false, KEY=guestKey, authFailure=false;
 function accountPanel(){
- return '<div class="profile"><div class="avatar">'+ic(hosted?'circle':'book')+'</div><div class="grow"><b>'+ (hosted?'My account':'Guest mode')+'</b><small id="status" onclick="go(10)">'+esc(saveText)+'</small></div></div><div class="space"></div>'+btn(hosted?'Account & sync':'Sign in to sync','accountBox()','primary accountBtn')
+ return '<div class="profile"><div class="avatar">'+ic(hosted?'circle':'book')+'</div><div class="grow"><b>'+ (hosted?'My account':'Guest mode')+'</b><small id="status" data-action="go(10)">'+esc(saveText)+'</small></div></div><div class="space"></div>'+btn(hosted?'Account & sync':'Sign in to sync','accountBox()','primary accountBtn')
 }
 function guestData(){
  try{const value=JSON.parse(localStorage.getItem(guestKey))?.st;return value&&valid(value)&&Object.keys(value).some(k=>!['v','shortstart','longstart','logs','apps','timer'].includes(k)||(['logs','apps'].includes(k)&&value[k].length)||(k==='timer'&&value.timer))?value:null}catch{return null}
@@ -6818,8 +6818,8 @@ function guestData(){
 function accountBox(){
  drawer(false);
  const m=$('modal');
- const button=hosted?(nativeSite?'<a class="button primary" target="_top" href="/signout-with-chatgpt?return_to=%2F">Sign out</a>':btn('Sign out','logout()','primary')):nativeSite?'<a class="button primary" href="/signin-with-chatgpt?return_to=%2F" target="_top">Sign in with ChatGPT</a>':cloud?btn('Sign in with Google','login()','primary'):'<a class="button primary" href="https://studylog-cybersecurity.sabbir-ahmed-0208.chatgpt.site" target="_blank" rel="noopener">Open hosted version</a>';
- const details=hosted?'Progress syncs to your account. Anyone using this browser while signed in can access it. Sign out on shared devices.':nativeSite?'Select Continue with Google on the ChatGPT sign-in page to sync across devices. This uses a ChatGPT account. You can also keep studying as a guest.':cloud?'Use your Google account to save progress and resume on your other devices. Refresh an open tab to load changes from another device.':authFailure?'Google services could not load. Refresh to try again or continue with local progress.':'Google sign-in is not configured on this copy. Study as a guest or use the hosted version with a ChatGPT account. Use Settings to transfer a backup.';
+ const button=hosted?btn('Sign out','logout()','primary'):cloud?btn('Sign in with Google','login()','primary'):'';
+ const details=hosted?'Progress syncs to your account. Anyone using this browser while signed in can access it. Sign out on shared devices.':cloud?'Use your Google account to save progress and resume on your other devices. Refresh an open tab to load changes from another device.':authFailure?'Google services could not load. Refresh to try again or continue with local progress.':'Google sign-in is not configured on this copy. Continue as a guest. Use Settings to transfer a backup.';
  m.innerHTML='<div class="card"><div class="title"><h2>'+(hosted?'Account & sync':'Save your progress')+'</h2>'+btn('','closeModal()','plain','close','Close')+'</div><p>'+esc(details)+'</p><a class="tiny" href="https://github.com/Soyab-Ahmed-Safi/studylog/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy and storage</a><div class="muted">'+(hosted?'Sync status · '+esc(saveText):'Guest progress stays in this browser. Clearing site data can erase it. Account and guest records are separate. You can copy guest progress after signing in.')+'</div>'+(hosted&&guestData()?btn('Copy guest progress into account','copyGuest()')+'<div class="space"></div>':'')+(hosted&&(dirty||conflict)?'<p>Sync pending. Resolve conflicts or export a backup in Settings before signing out.</p>':'')+'<div class="row wrap end">'+btn(hosted?'Back':'Continue as guest','closeModal()')+button+'</div></div>';m.showModal()
 }
 function copyGuest(){
@@ -6830,7 +6830,6 @@ function copyGuest(){
 async function login(){try{await cloud.login();location.reload()}catch(e){alert('Google sign-in did not finish. You can continue as a guest.')}}
 async function logout(){try{await cloud.logout();location.reload()}catch{alert('Sign-out could not be confirmed. Try again.')}}
 function requestStudy(options={}){
- if(nativeSite)return fetch('/api/study',{...options,headers:{...options.headers,'X-Study-Account':account}});
  if(!cloud||account!==cloud.id())throw Error('Account changed');
  return cloud.request(options);
 }
@@ -6843,7 +6842,6 @@ function useAccount(id){
 }
 async function boot(){
  try{
- if(nativeSite){let r=await fetch('/api/session',{cache:'no-store'});if(!r.ok)throw Error();useAccount((await r.json()).id);return}
  if(typeof firebaseConfig!=='undefined'&&firebaseConfig?.projectId){
  const {connect}=await import('./google.js?v='+Date.now().toString(36));cloud=await connect(firebaseConfig);useAccount(cloud.id());cloud.watch(id=>{if(account!==id)location.reload()});return
  }
@@ -6862,9 +6860,10 @@ async function sync(){
  busy=true;let again=false;
  try{
  let sending=dirty,payload=JSON.stringify(st),base=rev;
+ if(sending&&new TextEncoder().encode(payload).length>940000){status('Backup needed');notice('Sync paused at 940 KB. Export your backup and reduce saved notes.');return}
  let r=await requestStudy({cache:'no-store',...(sending?{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({rev,st})}:{})});
  if(r.status===401){if(!dirty)location.reload();else{status('Sign in again');notice('Session changed. Export a backup before reloading.')}return}if(!r.ok&&r.status!==409)throw Error();
- let o=await r.json();if(!Number.isInteger(o.rev)||o.st&&!valid(o.st))throw Error();
+ let o=await r.json();if(!Number.isSafeInteger(o.rev)||o.rev<0||o.st&&!valid(o.st))throw Error();
  accountReady=true;if(!sending&&!o.rev&&!dirty&&!rev){dirty=true;again=true;render()}else if(sending&&r.ok){rev=o.rev;dirty=payload!==JSON.stringify(st);cache();again=dirty}
  else if(o.rev>base||r.status===409){
  if(dirty&&JSON.stringify(st)!==JSON.stringify(o.st)){conflict=true;status('Sync conflict');notice('Two devices edited this plan. Open Settings to choose a copy.');if(page===10)render();return}
@@ -6874,8 +6873,34 @@ async function sync(){
  }catch{status('Sync pending');if(!accountReady)render();if(!rev&&!dirty)notice('Account data unavailable. Check your connection and try again.')}
  finally{busy=false;if(again)setTimeout(sync,50)}
 }
-async function resolveCopy(useLocal){try{let r=await requestStudy({cache:'no-store'});if(!r.ok)throw Error();let o=await r.json();if(!Number.isInteger(o.rev)||o.st&&!valid(o.st))throw Error();if(!confirm(useLocal?'Replace synced progress with this device’s copy?':'Discard unsynced edits on this device and use synced progress?'))return;rev=o.rev;conflict=false;if(useLocal)save();else{st=o.st||initial();dirty=false;cache();status('Synced')}selected=null;render()}catch{notice('Connect to the internet and try again.')}}
+async function resolveCopy(useLocal){try{let r=await requestStudy({cache:'no-store'});if(!r.ok)throw Error();let o=await r.json();if(!Number.isSafeInteger(o.rev)||o.rev<0||o.st&&!valid(o.st))throw Error();if(!confirm(useLocal?'Replace synced progress with this device’s copy?':'Discard unsynced edits on this device and use synced progress?'))return;rev=o.rev;conflict=false;if(useLocal)save();else{st=o.st||initial();dirty=false;cache();status('Synced')}selected=null;render()}catch{notice('Connect to the internet and try again.')}}
 function notice(s){clearTimeout(toastId);$('toast').hidden=false;$('toast').textContent=s;toastId=setTimeout(()=>$('toast').hidden=true,3700)}
+function bindControls(){
+ const actions=new Map(Object.entries({begin,pause,finish,openFocus,go,jumpTimer,accountBox,copyGuest,login,logout,closeModal,drawer,sync,toggleDay,editDay,editRow,removeRow,nextDay,resolveCopy,schedule,budget,backup,csv,
+   showCalendar:()=>$('calendarCard').scrollIntoView({behavior:'smooth'}),
+   chooseBackup:()=>$('importFile').click()
+ }));
+ document.addEventListener('click',e=>{
+   const el=e.target.closest('[data-action]');if(!el)return;
+   const m=/^([A-Za-z]+)\((true|false|-?\d+)?(?:,(\d+))?\)$/.exec(el.dataset.action);
+   if(!m||!actions.has(m[1]))return;
+   e.preventDefault();
+   const args=m.slice(2).filter(x=>x!==undefined).map(v=>v==='true'?true:v==='false'?false:Number(v));
+   actions.get(m[1])(...args);
+ });
+ document.addEventListener('input',e=>{if(e.target.dataset.search){query=e.target.value;list()}});
+ document.addEventListener('change',e=>{
+   const el=e.target;
+   switch(el.dataset.change){
+    case 'plan':changePlan(el.value);break;
+    case 'category':filter=el.value;list();break;
+    case 'state':filter2=el.value;list();break;
+    case 'rating':rate(Number(el.dataset.index),el.value);break;
+    case 'range':range=Number(el.value);draw();break;
+    case 'backup':importFile(el.files[0]);break;
+   }
+ });
+}
 function drawer(open){document.body.classList.toggle('open',open)}
 function go(n,t=0){page=n;sub=t;query=filter=filter2='';drawer(false);render();window.scrollTo(0,0)}
 function changePlan(v){k=v;selected=null;cache();go(page)}
@@ -6890,9 +6915,9 @@ function finish(){if(!st.timer)return;let t=st.timer;k=t.k;selected=t.i;let sec=
 function liveTick(){let s=elapsed();for(let e of document.querySelectorAll('[data-clock]'))e.textContent=clock(s);if(tickDate!==today()&&!$('modal').open){tickDate=today();selected=null;render()}}
 function render(){
  if(hosted&&!accountReady){$('sidebar').innerHTML=brand;$('page').innerHTML='<div class="card"><h2>Opening your account</h2><p class="desc">'+esc(saveText)+'</p><div class="space"></div><div class="row">'+btn('Retry','sync()')+btn('Account','accountBox()')+'</div></div>';return}
- const a=(n)=>`<a href="#${n}" onclick="go(${n});return false" class="${page===n?'sel':''}" ${page===n?'aria-current="page"':''}>${ic(nav[n][1])}${nav[n][0]}</a>`;
- $('sidebar').innerHTML=brand+`<nav><div class="group">Workspace</div>${[0,1,2,3,4,5,6].map(a).join('')}<div class="group">Career</div>${[7,8,9].map(a).join('')}</nav><div class="foot">${st.timer&&page!==0?`<button class="live" onclick="jumpTimer()">${ic('timer')} <span data-clock>${clock(elapsed())}</span></button>`:''}<nav>${a(10)}</nav>${accountPanel()}</div>`;
- $('page').innerHTML=`<div class="mobile headbar"><div>${brand}${hosted?'<small id="cloudStatus">'+esc(saveText)+'</small>':''}</div><div class="row">${!st.timer?btn(hosted?'Account':'Sign in','accountBox()','plain'):''}${st.timer&&page?btn('<span data-clock>'+clock(elapsed())+'</span>','jumpTimer()','plain','timer'):''}${btn('','drawer(true)','','menu','Open navigation')}</div></div><div class="head"><div><h1>${nav[page][0]}</h1><div class="meta">${ic('calendar',16)}${fmt(today(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div></div><div class="row">${btn(hosted?'Account':'Sign in','accountBox()','plain accountLink')}<select aria-label="Study plan" onchange="changePlan(this.value)"><option value="short">90-day plan</option><option value="long" ${short()?'':'selected'}>24-week plan</option></select>${btn('','go(10)','','settings','Settings')}</div></div>${conflict&&page!==10?'<button class="strip" onclick="go(10)">Sync conflict · Choose a copy in Settings</button>':''}${page===0?dashboard():page===10?settings():section()}`;
+ const a=(n)=>`<a href="#${n}" data-action="go(${n})" class="${page===n?'sel':''}" ${page===n?'aria-current="page"':''}>${ic(nav[n][1])}${nav[n][0]}</a>`;
+ $('sidebar').innerHTML=brand+`<nav><div class="group">Workspace</div>${[0,1,2,3,4,5,6].map(a).join('')}<div class="group">Career</div>${[7,8,9].map(a).join('')}</nav><div class="foot">${st.timer&&page!==0?`<button class="live" data-action="jumpTimer()">${ic('timer')} <span data-clock>${clock(elapsed())}</span></button>`:''}<nav>${a(10)}</nav>${accountPanel()}</div>`;
+ $('page').innerHTML=`<div class="mobile headbar"><div>${brand}${hosted?'<small id="cloudStatus">'+esc(saveText)+'</small>':''}</div><div class="row">${!st.timer?btn(hosted?'Account':'Sign in','accountBox()','plain'):''}${st.timer&&page?btn('<span data-clock>'+clock(elapsed())+'</span>','jumpTimer()','plain','timer'):''}${btn('','drawer(true)','','menu','Open navigation')}</div></div><div class="head"><div><h1>${nav[page][0]}</h1><div class="meta">${ic('calendar',16)}${fmt(today(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div></div><div class="row">${btn(hosted?'Account':'Sign in','accountBox()','plain accountLink')}<select aria-label="Study plan" data-change="plan"><option value="short">90-day plan</option><option value="long" ${short()?'':'selected'}>24-week plan</option></select>${btn('','go(10)','','settings','Settings')}</div></div>${conflict&&page!==10?'<button class="strip" data-action="go(10)">Sync conflict · Choose a copy in Settings</button>':''}${page===0?dashboard():page===10?settings():section()}`;
  if(page===0)draw();if($('list'))list()
 }
 function art(){
@@ -6916,12 +6941,12 @@ function skillsStats(){let a=DATA[sk()].map((_,i)=>credit(i));return [sum(a)/a.l
 function runs(){let best=0,run=0,end=Math.min(idx(),N()-1);for(let i=0;i<=end;i++){if(done(i))run++;else if(i!==idx())run=0;best=Math.max(best,run)}return [idx()>N()?0:run,best]}
 function dashboard(){
  let i=current(),d=day(i),t=st.timer,a=ids(),n=a.filter(done).length,[v,m,b]=skillsStats(),[run,best]=runs(),total=sum(a.map(seconds)),allLogs=st.logs.filter(x=>x.k===k).length;
- let kp=(label,tally,info,ico,action)=>`<button class="card kpi" onclick="${action}"><div><div class="sub">${label}</div><strong>${tally}</strong><small>${info}</small></div>${ico}</button>`;
+ let kp=(label,tally,info,ico,action)=>`<button class="card kpi" data-action="${action}"><div><div class="sub">${label}</div><strong>${tally}</strong><small>${info}</small></div>${ico}</button>`;
  let p=DATA[pr()].filter((_,j)=>value(pr(),j)==='Done').length;
  return `<div class="grid"><section class="card hero">${wave}<div class="row"><div class="cap">${ic('target',17)} Day ${pad(i+1)} of ${N()}</div><span class="tag">Week ${week(i)+1}<em>·</em>${short()?esc(focus(i)):'Cybersecurity'}</span></div><h2>${esc(d.title)}</h2><p>${esc(d.study||d.task)}</p><div class="row actions">${btn(done(i)?'Completed':'Mark complete','toggleDay('+i+')','light','circle')}${btn('Day details','editDay('+i+')','','book')}</div></section>
  <section class="card timer"><div class="line"><h2 class="row">${ic('timer',21)}Study timer</h2><span class="pill ${t?.since?'on':''}">${t?t.since?'Running':'Paused':'Ready'}</span></div><div><div class="clock" data-clock>${clock(elapsed())}</div><div class="center sub">${t&&t.k!==k?'Other plan · Day '+(t.i+1):'Day '+(i+1)+' &nbsp;·&nbsp; '+hrs(seconds(i))+' logged'}</div></div><div class="buttons">${t?btn(t.since?'Pause':'Resume','pause()','primary',t.since?'pause':'play'):btn('Start','begin('+i+')','primary','play')}${t?btn('Finish','finish()','finish','stop'):'<button disabled>'+ic('stop')+'Finish</button>'}</div></section></div>
- <div class="stats">${kp('Plan progress',pct(n/N()),n+' of '+N()+' days',ring(n/N(),'#0fa57c'),'go(1)')}${kp('Skills learned',pct(v),m+' of '+b+' at target',ring(v,'#6284e5'),'go(2)')}${kp('Current streak',run+' <span class="unit">'+(run===1?'day':'days')+'</span>','Best · '+best+(best===1?' day':' days'),'<span class="icon" style="color:#db761b;background:#fff1df">'+ic('flame')+'</span>',"document.getElementById('calendarCard').scrollIntoView({behavior:'smooth'})")}${kp('Study time',hrs(total),allLogs+' timed session'+(allLogs===1?'':'s'),'<span class="icon clockicon" style="color:#8057c9;background:#f1ecff">'+ic('time')+'</span>','go(6)')}</div>
- <div class="grid charts"><section class="card"><div class="title"><h2>Study activity</h2><select aria-label="Chart range" onchange="range=+this.value;draw()"><option value="7" ${range===7?'selected':''}>7 days</option><option value="14" ${range===14?'selected':''}>14 days</option><option value="28" ${range===28?'selected':''}>28 days</option><option value="0" ${!range?'selected':''}>Full plan</option></select></div><div class="legend"><i class="checked"></i>Logged hours <span id="period"></span></div><div class="chart" id="chart"></div></section>
+ <div class="stats">${kp('Plan progress',pct(n/N()),n+' of '+N()+' days',ring(n/N(),'#0fa57c'),'go(1)')}${kp('Skills learned',pct(v),m+' of '+b+' at target',ring(v,'#6284e5'),'go(2)')}${kp('Current streak',run+' <span class="unit">'+(run===1?'day':'days')+'</span>','Best · '+best+(best===1?' day':' days'),'<span class="icon" style="color:#db761b;background:#fff1df">'+ic('flame')+'</span>',"showCalendar()")}${kp('Study time',hrs(total),allLogs+' timed session'+(allLogs===1?'':'s'),'<span class="icon clockicon" style="color:#8057c9;background:#f1ecff">'+ic('time')+'</span>','go(6)')}</div>
+ <div class="grid charts"><section class="card"><div class="title"><h2>Study activity</h2><select aria-label="Chart range" data-change="range"><option value="7" ${range===7?'selected':''}>7 days</option><option value="14" ${range===14?'selected':''}>14 days</option><option value="28" ${range===28?'selected':''}>28 days</option><option value="0" ${!range?'selected':''}>Full plan</option></select></div><div class="legend"><i class="checked"></i>Logged hours <span id="period"></span></div><div class="chart" id="chart"></div></section>
  <section class="card" id="calendarCard"><div class="title"><h2>Daily streak</h2>${btn('View plan','go(1)','plain')}</div><div class="sub">${fmt(daydate(0))} – ${fmt(daydate(N()-1),{day:'numeric',month:'short',year:'numeric'})}</div>${calendar()}<div class="legend"><i class="checked"></i>Completed<i class="today"></i>Today<i></i>Open</div></section></div>
  <div class="pair"><section class="card"><div class="title"><h2>Up next</h2>${btn('Daily plan','go(1)','plain')}</div>${a.filter(j=>j!==i&&!done(j)).slice(0,3).map(j=>`<div class="line bartop"><div><small>Day ${j+1} · ${fmt(daydate(j))}</small>${esc(day(j).title)}</div>${btn('Open','editDay('+j+')')}</div>`).join('')||'No other unfinished days.'}</section>
  <section class="card"><div class="title"><h2>Career progress</h2>${btn('Applications','go(8)','plain')}</div>${[['Projects',p,DATA[pr()].length],['Interview answers ready',DATA.interviews.filter((_,j)=>value('interviews',j)==='Ready').length,30]].map(([t,u,l])=>`<div class="line bartop">${t}<b>${u} / ${l}</b></div>${bar(u/l)}`).join('')}<div class="sub bartop">${st.apps.filter(x=>x[4]).length} sent &nbsp;·&nbsp; ${st.apps.filter(x=>x[7]).length} interviews &nbsp;·&nbsp; ${st.apps.filter(x=>x[8]).length} offers</div></section></div>`
@@ -6997,7 +7022,7 @@ function section(){
  if(page===7){intro=summary(a.filter((r,i)=>value(key,i)==='Ready').length+' of '+a.length+' answers ready','','Answer aloud before revealing the criteria. Include an example and a limitation.');filters=[...new Set(a.map(r=>r[0]))];other=states[key]}
  if(page===8){intro=summary(st.apps.filter(r=>r[4]).length+' sent · '+st.apps.filter(r=>r[7]).length+' interviews · '+st.apps.filter(r=>r[8]).length+' offers',btn('Add role','editRow(-1)','primary','plus'),'Check deadlines and eligibility before applying. Both study plans share these records.');filters=['Local','Global remote','Overseas'];all='All markets';other=['Saved','Applied','Screening','Interview','Offer','Rejected','Withdrawn','Closed'];second='All stages'}
  if(page===9){let points=a.map((_,i)=>rec(key,i).earned).filter(x=>x!=null&&x!==''),n=sum(points.map(Number));intro=summary(points.length===10?n+' / 100':points.length+' / 10 sections assessed','','Day 90 practical self-assessment. Score each demonstration after completing it. '+(points.length===10?['Revisit fundamentals.','Practice independently.','Review gaps in internship preparation.','Strong internship practice.','Entry-level practice target met.','Strong junior-level practice.'][Math.max(0,Math.min(5,Math.floor(n/10)-4))]:'The final score appears after all ten sections.'))}
- return intro+`<div class="filters"><input type="search" placeholder="Search ${nav[page][0].toLowerCase()}…" aria-label="Search" value="${esc(query)}" oninput="query=this.value;list()">${filters.length?`<select aria-label="Filter category" onchange="filter=this.value;list()"><option value="">${all}</option>${opt(filters,filter)}</select>`:''}${other.length?`<select aria-label="Filter status" onchange="filter2=this.value;list()"><option value="">${second}</option>${opt(other,filter2)}</select>`:''}</div><div id="list" class="list"></div>`
+ return intro+`<div class="filters"><input type="search" placeholder="Search ${nav[page][0].toLowerCase()}…" aria-label="Search" value="${esc(query)}" data-search="1">${filters.length?`<select aria-label="Filter category" data-change="category"><option value="">${all}</option>${opt(filters,filter)}</select>`:''}${other.length?`<select aria-label="Filter status" data-change="state"><option value="">${second}</option>${opt(other,filter2)}</select>`:''}</div><div id="list" class="list"></div>`
 }
 function nextDay(){let j=ids().find(i=>!done(i));if(j==null)return notice('All days are complete');editDay(j)}
 function rate(i,s){let key=types();update(key,i,{status:s,...([2,7].includes(page)?{date:today()}:{})});render()}
@@ -7014,7 +7039,7 @@ function list(){
  else if(page===9){let o=rec(key,i);title=r[1];meta=(o.earned||'—')+' / '+r[0]+' points'+(o.date?' · Retest '+o.date:'');body=r[3];note=o.note}
  else{let s=info(key,i);title=s.name;meta=s.meta;body=s.text;note=s.note;category=key==='projects'?r[3]:r[0];status=value(key,i);choices=states[key];if(key==='interviews'){extra=`<details class="desc"><summary class="textbutton">Answer criteria</summary>${esc(body)}</details>`;body=''}if(key==='skills')extra='<div class="space"></div>'+bar(credit(i));if(rec(key,i).date)meta+=' · '+rec(key,i).date}
  if((filter&&category!==filter)||(filter2&&status!==filter2)||![title,meta,body,note,status].join(' ').toLowerCase().includes(query.trim().toLowerCase()))return '';
- if(choices.length)controls=`<select aria-label="Level or status for ${esc(title)}" class="${['Done','Ready','Independent'].includes(status)||page===2&&credit(i)===1?'done':''}" onchange="rate(${i},this.value)">${opt(choices,status)}</select>`+controls;
+ if(choices.length)controls=`<select aria-label="Level or status for ${esc(title)}" class="${['Done','Ready','Independent'].includes(status)||page===2&&credit(i)===1?'done':''}" data-change="rating" data-index="${i}">${opt(choices,status)}</select>`+controls;
  return `<article class="card item">${prefix}<div class="grow"><div class="meta">${esc(meta)}</div><h3>${esc(title)}</h3>${body?'<p>'+esc(body)+'</p>':''}${extra}${note?'<div class="note">'+esc(note)+'</div>':''}</div>${controls?'<div class="controls">'+controls+'</div>':''}</article>`
  }).join('')+(page===6?ids().filter(i=>day(i).extra>0&&('Day '+(i+1)+' '+day(i).title+' manual').toLowerCase().includes(query.toLowerCase())).map(i=>summary('Day '+(i+1)+' · Manual time',btn('Edit','editDay('+i+')'),esc(day(i).title)+' · '+clock(day(i).extra))).join(''):'')||`<div class="card center sub">${page===6&&!query?'No sessions yet. Start your timer on the dashboard.':'No matches. Try another search or filter.'}</div>`
 }
@@ -7023,7 +7048,7 @@ function list(){
 function settings(){
  let f=field;
  return (conflict?summary('Choose your progress copy','',`Export a backup before choosing. This replaces the other copy.<div class="row wrap">${btn('Use synced copy','resolveCopy(false)')}${btn('Use this device','resolveCopy(true)')}</div>`):'')+`<section class="card strip"><div class="title"><h2>Study schedule</h2>${btn('Edit schedule','schedule()','','edit')}</div><p>${short()?'90-day plan':'24-week plan'} · ${daydate(0)} to ${daydate(N()-1)}</p><div class="desc">The calendar uses your local time. Changing the start moves the scheduled dates. Each finished day turns green. A missed day resets the streak at midnight. Future days cannot extend it.</div><div class="desc">Weekly targets · ${st.jobs??6} applications and ${st.mocks??1} mock interviews</div></section>
- <section class="card strip"><h2>Progress and backup</h2><p class="desc">${hosted?'Your private tracker syncs with your signed-in devices. Let changes sync before switching devices.':'Guest mode saves to this browser when storage is available. Export a backup before moving the file, clearing storage or changing browsers.'}</p><div class="space"></div><div class="row wrap">${btn('Export backup','backup()','primary')}${btn('Import backup',"$('importFile').click()")}${btn('Export daily CSV','csv()')}</div><input id="importFile" type="file" accept=".json" hidden onchange="importFile(this.files[0])"></section>
+ <section class="card strip"><h2>Progress and backup</h2><p class="desc">${hosted?'Your private tracker syncs with your signed-in devices. Let changes sync before switching devices.':'Guest mode saves to this browser when storage is available. Export a backup before moving the file, clearing storage or changing browsers.'}</p><div class="space"></div><div class="row wrap">${btn('Export backup','backup()','primary')}${btn('Import backup',"chooseBackup()")}${btn('Export daily CSV','csv()')}</div><input id="importFile" type="file" accept=".json" hidden data-change="backup"></section>
  <section class="card strip"><div class="title"><h2>24-week study budget</h2>${btn('Edit hours','budget()')}</div>${DATA.budget.map((r,i)=>`<div class="line bartop"><b>${esc(r[0])}</b>${st['b'+i]??r[1]}h</div><small>${esc(r[2])}</small>`).join('')}<div class="bartop"><b>Total · ${sum(DATA.budget.map((r,i)=>+(st['b'+i]??r[1])))} hours / week</b></div></section>
  <section class="card"><h2>How to use Studylog</h2><p class="desc">Choose a plan and select a lesson from Daily plan. Start, pause and finish a session on the dashboard. Your timer continues across reloads. Finish logs the time immediately. Choose Done when you finish the exercise. Rate skills separately based on what you can explain or demonstrate.</p><p class="desc">Use only permitted training materials. Store sanitized notes and references. Keep credentials and sensitive reports out of your tracker. Write your core code yourself before requesting AI review.</p></section>`
 }
@@ -7033,21 +7058,22 @@ function download(str,name,type){let a=document.createElement('a');a.href=URL.cr
 function backup(){download(JSON.stringify(st),'Studylog-'+today()+'.json','application/json')}
 function csv(){let rows=[['Day','Date','Topic','Exercise','Resource','Status','Total seconds','Takeaway'],...ids().map(i=>{let d=day(i);return [i+1,daydate(i),d.title,[d.study,d.task].join(' '),d.url,d.status,seconds(i),d.note]})];download('\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n'),'Studylog-'+N()+'-days.csv','text/csv')}
 function valid(b){
- if(!b||b.v!==1||!Array.isArray(b.apps)||!Array.isArray(b.logs))return false;
+ if(!b||typeof b!=='object'||b.v!==1||!Array.isArray(b.apps)||!Array.isArray(b.logs))return false;
  let good=l=>l&&['long','short'].includes(l.k)&&Number.isInteger(l.i)&&l.i>=0&&l.i<DATA[l.k].length&&Number.isFinite(l.start)&&l.start>0&&l.start<1e14;
- if(b.timer&&(!good(b.timer)||!Number.isFinite(b.timer.since)||!Number.isFinite(b.timer.ms)))return false;
- if(!b.logs.every(l=>good(l)&&Number.isFinite(l.sec)&&Number.isFinite(l.end)&&l.end>0&&l.end<1e14))return false;
+ if(b.timer!==null&&(!good(b.timer)||!Number.isFinite(b.timer.since)||!Number.isFinite(b.timer.ms)||b.timer.ms<0))return false;
+ if(!b.logs.every(l=>good(l)&&Number.isSafeInteger(l.sec)&&l.sec>=0&&Number.isFinite(l.end)&&l.end>0&&l.end<1e14))return false;
+ if(b.logs.length>12000||b.apps.length>2000)return false;
  if(!b.apps.every(a=>Array.isArray(a)&&a.length===12&&a.every(v=>typeof v==='string')))return false;
  return Object.entries(b).every(([key,v])=>{
  if(['apps','logs','timer','v'].includes(key))return true;
- if(/^(jobs|mocks|b[0-6])$/.test(key))return /^\d+(\.\d+)?$/.test(v);
- if(/^(short|long)start$/.test(key))return /^\d{4}-\d\d-\d\d$/.test(v)&&isFinite(Date.parse(v));
- return /^(short|long|shortweekly|longweekly|interviews|milestones|projects|skills|oldskills|tools|habits|assessment)\d+$/.test(key)&&v&&typeof v==='object'&&Object.values(v).every(x=>typeof x==='string'||typeof x==='number')&&Object.keys(v).every(p=>['note','status','date','earned','title','study','task','url','label','extra','mocks','contacts','reflection'].includes(p))&&['mocks','contacts','extra'].every(p=>!(p in v)||/^\d+$/.test(v[p]))
+ if(/^(jobs|mocks|b[0-6])$/.test(key))return ['string','number'].includes(typeof v)&&/^\d+(\.\d+)?$/.test(v)&&Number(v)<=100000;
+ if(/^(short|long)start$/.test(key))return typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)&&isFinite(Date.parse(v));
+ return /^(short|long|shortweekly|longweekly|interviews|milestones|projects|skills|oldskills|tools|habits|assessment)\d+$/.test(key)&&v&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).every(x=>typeof x==='string'||typeof x==='number')&&(!('status' in v)||typeof v.status==='string'&&v.status.length>0)&&Object.keys(v).every(p=>['note','status','date','earned','title','study','task','url','label','extra','mocks','contacts','reflection'].includes(p))&&['mocks','contacts','extra'].every(p=>!(p in v)||/^\d+$/.test(v[p]))
  })
 }
-async function importFile(file){if(!file)return;try{let b=JSON.parse(await file.text());if(!valid(b))throw Error();if(confirm('Replace progress for both plans with this backup?')){st=b;selected=null;save();go(0);notice('Backup restored')}}catch{notice('Choose a valid Studylog JSON backup.')}finally{if($('importFile'))$('importFile').value=''}}
-$('page').innerHTML='<h1>Studylog</h1><p>Opening your study plan…</p>';boot();window.addEventListener('beforeunload',e=>{if(hosted&&dirty){e.preventDefault();e.returnValue=true}});
-setInterval(liveTick,500);setInterval(()=>{if(!document.hidden&&hosted&&(nativeSite||dirty||!rev))sync()},20000);
+async function importFile(file){if(!file)return;try{if(file.size>950000){notice('Backup exceeds the 950 KB import limit.');return}let b=JSON.parse(await file.text());if(!valid(b))throw Error();if(confirm('Replace progress for both plans with this backup?')){st=b;selected=null;save();go(0);notice('Backup restored')}}catch{notice('Choose a valid Studylog JSON backup.')}finally{if($('importFile'))$('importFile').value=''}}
+$('page').innerHTML='<h1>Studylog</h1><p>Opening your study plan…</p>';bindControls();boot();window.addEventListener('beforeunload',e=>{if(hosted&&dirty){e.preventDefault();e.returnValue=true}});
+setInterval(liveTick,500);setInterval(()=>{if(!document.hidden&&hosted&&(dirty||!rev))sync()},20000);
 window.addEventListener('resize',draw);window.addEventListener('online',sync);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){liveTick();sync()}});
 window.addEventListener('storage',e=>{if(!hosted&&e.key===KEY&&!busy&&!$('modal').open){restore();selected=null;render()}});
