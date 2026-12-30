@@ -6798,10 +6798,10 @@ const DATA={
  "apps": []
 }; const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const paths={overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',calendar:'M3 7q0-2 2-2h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2zM7 3v4m10-4v4M3 10h18M7 14h1m4 0h1m4 0h.1M7 17h1m4 0h1',chart:'M3 19l5-6 4 3 8-10m-6 0h6v6',skills:'M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5',folder:'M3 6q0-2 2-2h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2zM3 10h18',book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',brief:'M3 9q0-2 2-2h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2zM8 7V4h8v3M3 12q9 4 18 0M12 13v3',chat:'M21 11a9 8 0 0 1-13 7.2L3 20l1.4-4.6A9 8 0 1 1 21 11M8 11h.1m4 0h.1m4 0h.1',timer:'M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 6V2m-3 0h6M18 8l2-2m-8 8 3-4',time:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',settings:'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',play:'M6 4v16l13-8z',stop:'M5 5h14v14H5z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',check:'m5 12 4 4L19 6',checklist:'M9 4H5v17h14V4h-4M9 2h6v4H9zM8 13l3 3 5-6',target:'M20 11a8.5 8.5 0 1 1-7-7m3 8a4 4 0 1 1-4-4m0 4 6-6m-1 1V4l3-2v3h3l-3 2z',flame:'M10 21C1 17 6 9 9 8q-1 3 2 4 4-5 1-10c7 4 12 15 2 19q3-4-2-7-4 4-2 7Z',close:'M6 6l12 12M6 18 18 6',menu:'M3 5h18M3 12h18M3 19h18',edit:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4',more:'M6 12h.1M12 12h.1m5.9 0h.1',plus:'M5 12h14M12 5v14',history:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2',link:'M10 14a4 4 0 0 0 6 0l4-4a4.2 4.2 0 1 0-6-6l-2 2M14 10a4 4 0 0 0-6 0l-4 4a4.2 4.2 0 1 0 6 6l2-2',circle:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M8 12l3 3 5-6'};
+const paths={search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',expand:'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5',left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 1 1 16 0',overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',calendar:'M3 7q0-2 2-2h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2zM7 3v4m10-4v4M3 10h18M7 14h1m4 0h1m4 0h.1M7 17h1m4 0h1',chart:'M3 19l5-6 4 3 8-10m-6 0h6v6',skills:'M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5',folder:'M3 6q0-2 2-2h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2zM3 10h18',book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',brief:'M3 9q0-2 2-2h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2zM8 7V4h8v3M3 12q9 4 18 0M12 13v3',chat:'M21 11a9 8 0 0 1-13 7.2L3 20l1.4-4.6A9 8 0 1 1 21 11M8 11h.1m4 0h.1m4 0h.1',timer:'M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 6V2m-3 0h6M18 8l2-2m-8 8 3-4',time:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',settings:'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',play:'M6 4v16l13-8z',stop:'M5 5h14v14H5z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',check:'m5 12 4 4L19 6',checklist:'M9 4H5v17h14V4h-4M9 2h6v4H9zM8 13l3 3 5-6',target:'M20 11a8.5 8.5 0 1 1-7-7m3 8a4 4 0 1 1-4-4m0 4 6-6m-1 1V4l3-2v3h3l-3 2z',flame:'M10 21C1 17 6 9 9 8q-1 3 2 4 4-5 1-10c7 4 12 15 2 19q3-4-2-7-4 4-2 7Z',close:'M6 6l12 12M6 18 18 6',menu:'M3 5h18M3 12h18M3 19h18',edit:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4',more:'M6 12h.1M12 12h.1m5.9 0h.1',plus:'M5 12h14M12 5v14',history:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2',link:'M10 14a4 4 0 0 0 6 0l4-4a4.2 4.2 0 1 0-6-6l-2 2M14 10a4 4 0 0 0-6 0l-4 4a4.2 4.2 0 1 0 6 6l2-2',circle:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M8 12l3 3 5-6'};
 function ic(n,s=18){return `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="${['pause','stop','play'].includes(n)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[n]}"/></svg>`}
 const nav=[['Dashboard','overview'],['Daily plan','calendar'],['Skills','skills'],['Projects','folder'],['Toolkit','book'],['Weekly review','chart'],['Session log','history'],['Interview prep','chat'],['Applications','brief'],['Assessment','checklist'],['Settings','settings']];
-const brand=`<div class="brand"><span class="logo"><svg viewBox="0 0 32 32"><path d="M2 9 16 2l14 7-14 7z" fill="white"/><path d="m2 16 5-2.5 9 4.5 9-4.5 5 2.5-14 7z" fill="#a0f9d5"/><path d="m2 23 5-2.5 9 4.5 9-4.5 5 2.5-14 7z" fill="#54d2ac"/></svg></span>Studylog</div>`;
+const brand=`<div class="brand"><span class="logo"><svg viewBox="0 0 32 32"><path d="M2 9 16 2l14 7-14 7z" fill="white"/><path d="m2 16 5-2.5 9 4.5 9-4.5 5 2.5-14 7z" fill="#dad9ff"/><path d="m2 23 5-2.5 9 4.5 9-4.5 5 2.5-14 7z" fill="#a7a4ff"/></svg></span>Studylog</div>`;
 const btn=(t,action,cls='',icon='',alt='')=>`<button type="button" class="${cls}" data-action="${action}" ${alt?'aria-label="'+esc(alt)+'" title="'+esc(alt)+'"':''}>${icon?ic(icon):''}${t}</button>`;
 const opt=(a,v)=>a.map((t,i)=>`<option value="${esc(t)}" ${t==v?'selected':''}>${esc(t)}</option>`).join('');
 const link=(txt,url,cl='')=>/^https?:\/\//i.test(url)?`<a class="${cl}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${ic('book')} ${esc(txt)}</a>`:'';
@@ -6810,7 +6810,7 @@ const today=(d=Date.now())=>new Date(d-new Date(d).getTimezoneOffset()*60000).to
 const guestKey='studylog-public-guest-v1';
 let accountReady=false,account=null, cloud=null, hosted=false, KEY=guestKey, authFailure=false;
 function accountPanel(){
- return '<div class="profile"><div class="avatar">'+ic(hosted?'circle':'book')+'</div><div class="grow"><b>'+ (hosted?'My account':'Guest mode')+'</b><small id="status" data-action="go(10)">'+esc(saveText)+'</small></div></div><div class="space"></div>'+btn(hosted?'Account & sync':'Sign in to sync','accountBox()','primary accountBtn')
+ return '<div class="profile"><div class="avatar">'+ic('user')+'</div><div class="grow"><b>'+ (hosted?'My account':'Guest mode')+'</b><small id="status" data-action="go(10)">'+esc(saveText)+'</small></div></div><div class="space"></div>'+btn(hosted?'Account & sync':'Sign in to sync','accountBox()','primary accountBtn')
 }
 function guestData(){
  try{const value=JSON.parse(localStorage.getItem(guestKey))?.st;return value&&valid(value)&&Object.keys(value).some(k=>!['v','shortstart','longstart','logs','apps','timer'].includes(k)||(['logs','apps'].includes(k)&&value[k].length)||(k==='timer'&&value.timer))?value:null}catch{return null}
@@ -6887,10 +6887,14 @@ async function sync(){
 async function resolveCopy(useLocal){try{let r=await requestStudy({cache:'no-store'});if(!r.ok)throw Error();let o=await r.json();if(!Number.isSafeInteger(o.rev)||o.rev<0||o.st&&!valid(o.st))throw Error();if(!confirm(useLocal?'Replace synced progress with this device’s copy?':'Discard unsynced edits on this device and use synced progress?'))return;rev=o.rev;conflict=false;if(useLocal)save();else{st=o.st||initial();dirty=false;cache();status('Synced')}selected=null;render()}catch{notice('Connect to the internet and try again.')}}
 function notice(s){clearTimeout(toastId);$('toast').hidden=false;$('toast').textContent=s;toastId=setTimeout(()=>$('toast').hidden=true,3700)}
 function bindControls(){
- const actions=new Map(Object.entries({begin,pause,finish,openFocus,go,jumpTimer,accountBox,copyGuest,login,logout,closeModal,drawer,sync,toggleDay,editDay,editRow,removeRow,nextDay,resolveCopy,schedule,budget,backup,csv,
-   showCalendar:()=>$('calendarCard').scrollIntoView({behavior:'smooth'}),
+ const actions=new Map(Object.entries({switchPlan:i=>changePlan(i?'long':'short'),findStudy,openResult,focusClock,focusRun,focusEnd,moveLesson,begin,pause,finish,openFocus,go,jumpTimer,accountBox,copyGuest,login,logout,closeModal,drawer,sync,toggleDay,editDay,editRow,removeRow,nextDay,resolveCopy,schedule,budget,backup,csv,
+   showCalendar:()=>$('calendarCard').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}),
    chooseBackup:()=>$('importFile').click()
  }));
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&document.body.classList.contains('open'))drawer(false);
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!$('modal').open){e.preventDefault();findStudy()}
+ });
  document.addEventListener('click',e=>{
    const el=e.target.closest('[data-action]');if(!el)return;
    const m=/^([A-Za-z]+)\((true|false|-?\d+)?(?:,(\d+))?\)$/.exec(el.dataset.action);
@@ -6912,9 +6916,17 @@ function bindControls(){
    }
  });
 }
-function drawer(open){document.body.classList.toggle('open',open)}
-function go(n,t=0){page=n;sub=t;query=filter=filter2='';drawer(false);render();window.scrollTo(0,0)}
-function changePlan(v){k=v;selected=null;cache();go(page)}
+function drawer(open){
+ if(!open&&document.body.classList.contains&&!document.body.classList.contains('open'))return;
+ document.body.classList.toggle('open',open);
+ if(!document.querySelector)return;
+ const main=document.querySelector('main');
+ main.inert=open;
+ if(open)$('sidebar').querySelector('a')?.focus();
+ else document.querySelector('.mobile [data-action="drawer(true)"]')?.focus({preventScroll:true})
+}
+function go(n,t=0){page=n;sub=t;query=filter=filter2='';drawer(false);render();window.scrollTo(0,0);motion('#page > .grid, #page > .strip, #page > .tabs')}
+function changePlan(v){if($('toast'))$('toast').hidden=true;k=v;selected=null;cache();go(page)}
 const short=()=>k==='short',N=()=>DATA[k].length,week=i=>Math.floor(i/7),focus=i=>DATA[short()?'focus':'weeks'][week(i)][0],rec=(name,i)=>st[name+i]||{},update=(name,i,o)=>{st[name+i]={...rec(name,i),...o};save()},day=i=>({...{title:short()?DATA[k][i][0]:focus(i),study:short()?'':DATA[k][i][0],task:DATA[k][i][1],label:DATA[k][i][2],url:DATA[k][i].at(-1),status:DATA[k][i][3],note:DATA[k][i][5],extra:DATA[k][i][4]*3600},...rec(k,i)}),done=i=>day(i).status==='Done',idx=()=>Math.floor((Date.parse(today())-Date.parse(daydate(0)))/86400000),ids=()=>Array.from({length:N()},(_,i)=>i);
 function current(){if(st.timer?.k===k)return st.timer.i;if(selected!=null)return selected;let n=idx();return n>=0&&n<N()&&!done(n)?n:ids().find(i=>!done(i))??N()-1}
 const elapsed=()=>st.timer?Math.max(0,Math.floor((st.timer.ms+(st.timer.since?Date.now()-st.timer.since:0))/1000)):0;
@@ -6926,23 +6938,57 @@ function finish(){if(!st.timer)return;let t=st.timer;k=t.k;selected=t.i;let sec=
 function liveTick(){let s=elapsed();for(let e of document.querySelectorAll('[data-clock]'))e.textContent=clock(s);if(tickDate!==today()&&!$('modal').open){tickDate=today();selected=null;render()}}
 function render(){
  if(hosted&&!accountReady){$('sidebar').innerHTML=brand;$('page').innerHTML='<div class="card"><h2>Opening your account</h2><p class="desc">'+esc(saveText)+'</p><div class="space"></div><div class="row">'+btn('Retry','sync()')+btn('Account','accountBox()')+'</div></div>';return}
+ const search=btn('Search <kbd>'+(typeof navigator.platform==='string'&&navigator.platform.includes('Mac')?'⌘':'Ctrl ')+'K</kbd>','findStudy()','quick','search');
  const a=(n)=>`<a href="#${n}" data-action="go(${n})" class="${page===n?'sel':''}" ${page===n?'aria-current="page"':''}>${ic(nav[n][1])}${nav[n][0]}</a>`;
- $('sidebar').innerHTML=brand+`<nav><div class="group">Workspace</div>${[0,1,2,3,4,5,6].map(a).join('')}<div class="group">Career</div>${[7,8,9].map(a).join('')}</nav><div class="foot">${st.timer&&page!==0?`<button class="live" data-action="jumpTimer()">${ic('timer')} <span data-clock>${clock(elapsed())}</span></button>`:''}<nav>${a(10)}</nav>${accountPanel()}</div>`;
- $('page').innerHTML=`<div class="mobile headbar"><div>${brand}${hosted?'<small id="cloudStatus">'+esc(saveText)+'</small>':''}</div><div class="row">${!st.timer?btn(hosted?'Account':'Sign in','accountBox()','plain'):''}${st.timer&&page?btn('<span data-clock>'+clock(elapsed())+'</span>','jumpTimer()','plain','timer'):''}${btn('','drawer(true)','','menu','Open navigation')}</div></div><div class="head"><div><h1>${nav[page][0]}</h1><div class="meta">${ic('calendar',16)}${fmt(today(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div></div><div class="row">${btn(hosted?'Account':'Sign in','accountBox()','plain accountLink')}<select aria-label="Study plan" data-change="plan"><option value="short">90-day plan</option><option value="long" ${short()?'':'selected'}>24-week plan</option></select>${btn('','go(10)','','settings','Settings')}</div></div>${conflict&&page!==10?'<button class="strip" data-action="go(10)">Sync conflict · Choose a copy in Settings</button>':''}${page===0?dashboard():page===10?settings():section()}`;
+ $('sidebar').innerHTML='<div class="brandRow">'+brand+btn('','drawer(false)','mobile plain','close','Close navigation')+'</div>'+search+`<nav><div class="group">Workspace</div>${[0,1,2,3,4,5,6].map(a).join('')}<div class="group">Career</div>${[7,8,9].map(a).join('')}</nav><div class="foot">${st.timer&&page!==0?`<button class="live" data-action="jumpTimer()">${ic('timer')} <span data-clock>${clock(elapsed())}</span></button>`:''}<nav>${a(10)}</nav>${accountPanel()}</div>`;
+ $('page').innerHTML=`<div class="mobile headbar"><div>${brand}${hosted?'<small id="cloudStatus">'+esc(saveText)+'</small>':''}</div><div class="row">${!st.timer?btn('','findStudy()','plain','search','Search lessons and pages')+btn(hosted?'Account':'Sign in','accountBox()','plain'):''}${st.timer&&page?btn('<span data-clock>'+clock(elapsed())+'</span>','jumpTimer()','plain','timer'):''}${btn('','drawer(true)','','menu','Open navigation')}</div></div><div class="head"><div><h1>${nav[page][0]}</h1><div class="meta">${ic('calendar',16)}${fmt(today(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div></div><div class="row"><div class="plans" role="group" aria-label="Study plan">${['90 days','24 weeks'].map((label,i)=>`<button aria-pressed="${i===Number(!short())}" data-action="switchPlan(${i})">${label}</button>`).join('')}</div></div></div>${conflict&&page!==10?'<button class="strip" data-action="go(10)">Sync conflict · Choose a copy in Settings</button>':''}${page===0?dashboard():page===10?settings():section()}${dock()}`;
  if(page===0)draw();if($('list'))list()
 }
-function art(){
- let lines='',dots='',r=Math.sin;
- for(let j=0;j<40;j++){
- let d='';for(let x=0;x<=750;x+=5){
- let y=242+j*2.62+23*r(x/66+j*.064)-((x/750)**3)*(130+68*r(x/54+1+j*.058)+51*r(x/105+j*.041))-54*Math.exp(-((x-572-j*1.9)**2)/5600);
- d+=(x?'L':'M')+x+' '+y.toFixed(1);
- if((j*353+x*11)%347===0&&x>370)dots+=`<circle cx="${x}" cy="${y}" r="2" fill="#85ffdf"/>`
- }lines+=`<path d="${d}" stroke="url(#ink)" opacity="${.88-j*.014}"/>`}
- for(let i=0;i<78;i++)dots+=`<circle cx="${410+(i*647)%340}" cy="${(i*73)%280}" r="${i%9===0?1.5:.8}" fill="#8bfde0" opacity="${.22+(i%4)*.1}"/>`;
- return `<svg class="art" aria-hidden="true" viewBox="0 0 750 290" preserveAspectRatio="none"><defs><linearGradient id="ink"><stop stop-color="#0d3846" stop-opacity="0"/><stop offset=".46" stop-color="#24bd94" stop-opacity=".14"/><stop offset=".79" stop-color="#46efb8"/><stop offset="1" stop-color="#6bffd9"/></linearGradient></defs><g fill="none" stroke-width="1.1">${lines}</g>${dots}</svg>`
+function moveLesson(dir){
+ if(st.timer?.k===k)return;
+ selected=Math.max(0,Math.min(N()-1,current()+dir));
+ render();motion('.hero',dir*14)
 }
-const wave=art();
+function motion(css,x=0){
+ if(!document.querySelector||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ document.querySelector(css)?.animate([{opacity:.45,transform:'translate('+x+'px,'+(x?0:9)+'px)'},{opacity:1,transform:'none'}],{duration:310,easing:'cubic-bezier(.2,.8,.2,1)'})
+}
+function findStudy(){
+ if($('modal').open||!started||!accountReady)return;
+ drawer(false);
+ const m=$('modal');
+ m.innerHTML=`<section class="finder"><div class="row">${ic('search',22)}<input autofocus id="find" type="search" aria-label="Search lessons and pages" placeholder="Search lessons and pages">${btn('','closeModal()','plain','close','Close')}</div><div id="matches"></div></section>`;
+ const input=$('find');
+ input.oninput=()=>{
+  let q=input.value.trim().toLowerCase();
+  let results=nav.flatMap(([name,icon],j)=>name.toLowerCase().includes(q)?[btn(name,'openResult('+j+')','plain',icon)]:[]);
+  for(let j of ids()){
+   if(results.length>=15)break;
+   const title=day(j).title;
+   if(('day '+(j+1)+' '+title+' '+focus(j)).toLowerCase().includes(q))results.push(btn('<small>Day '+(j+1)+'</small>'+esc(title),'openResult('+j+',1)','plain'))
+  }
+  $('matches').innerHTML=results.join('')||'<p>No matching lessons or pages.</p>'
+ };
+ m.onkeydown=e=>{
+  if(!m.querySelector('#find'))return;
+  let items=[input,...m.querySelectorAll('#matches button')],j=items.indexOf(e.target);
+  if(e.key==='Enter'&&j===0)items[1]?.click();
+  if(j>=0&&['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();items[(j+(e.key==='ArrowUp'?-1:1)+items.length)%items.length].focus()}
+ };
+ input.oninput();m.showModal();input.focus()
+}
+function openResult(i,lesson){closeModal();if(lesson)editDay(i);else go(i)}
+function focusClock(){
+ const m=$('modal'),t=st.timer,i=t?t.i:current();
+ const title=t&&t.k!==k?'Day '+(i+1)+' · '+(t.k==='short'?'90-day':'24-week')+' plan':day(i).title;
+ m.innerHTML=`<section class="zen"><div class="line">Focus mode ${btn('','closeModal()','plain','close','Exit focus mode')}</div><h2>${esc(title)}</h2><div class="clock" data-clock>${clock(elapsed())}</div><div class="row">${btn(t?t.since?'Pause':'Resume':'Start','focusRun()','primary',t?.since?'pause':'play')}${t?btn('Finish','focusEnd()','finish','stop'):''}</div></section>`;
+ if(!m.open)m.showModal()
+}
+function focusRun(){if(st.timer)pause();else begin(current());focusClock();$('modal').querySelector('.primary').focus()}
+function focusEnd(){closeModal();finish()}
+function dock(){
+ return '<div class="dock" role="navigation" aria-label="Quick access">'+[0,1,2,3,4].map((n)=>btn(['Home','Plan','Skills','Projects','More'][n],n===4?'drawer(true)':'go('+n+')',(n===page||n===4&&page>3)?'active':'',n===4?'more':nav[n][1])).join('')+'</div>'
+}
 function ring(v,c){return `<svg class="ring" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="20" fill="none" stroke="${c}20" stroke-width="5.5"/><circle cx="25" cy="25" r="20" fill="none" stroke="${c}" stroke-width="5.5" pathLength="100" stroke-dasharray="${100*v} 100" stroke-linecap="${v?'round':'butt'}" transform="rotate(-90 25 25)"/></svg>`}
 function bar(v){return `<div class="bar"><div style="width:${pct(v)}"></div></div>`}
 const sk=()=>short()?'skills':'oldskills',pr=()=>short()?'projects':'milestones';
@@ -6954,10 +7000,10 @@ function dashboard(){
  let i=current(),d=day(i),t=st.timer,a=ids(),n=a.filter(done).length,[v,m,b]=skillsStats(),[run,best]=runs(),total=sum(a.map(seconds)),allLogs=st.logs.filter(x=>x.k===k).length;
  let kp=(label,tally,info,ico,action)=>`<button class="card kpi" data-action="${action}"><div><div class="sub">${label}</div><strong>${tally}</strong><small>${info}</small></div>${ico}</button>`;
  let p=DATA[pr()].filter((_,j)=>value(pr(),j)==='Done').length;
- return `<div class="grid"><section class="card hero">${wave}<div class="row"><div class="cap">${ic('target',17)} Day ${pad(i+1)} of ${N()}</div><span class="tag">Week ${week(i)+1}<em>·</em>${short()?esc(focus(i)):'Cybersecurity'}</span></div><h2>${esc(d.title)}</h2><p>${esc(d.study||d.task)}</p><div class="row actions">${btn(done(i)?'Completed':'Mark complete','toggleDay('+i+')','light','circle')}${btn('Day details','editDay('+i+')','','book')}</div></section>
- <section class="card timer"><div class="line"><h2 class="row">${ic('timer',21)}Study timer</h2><span class="pill ${t?.since?'on':''}">${t?t.since?'Running':'Paused':'Ready'}</span></div><div><div class="clock" data-clock>${clock(elapsed())}</div><div class="center sub">${t&&t.k!==k?'Other plan · Day '+(t.i+1):'Day '+(i+1)+' &nbsp;·&nbsp; '+hrs(seconds(i))+' logged'}</div></div><div class="buttons">${t?btn(t.since?'Pause':'Resume','pause()','primary',t.since?'pause':'play'):btn('Start','begin('+i+')','primary','play')}${t?btn('Finish','finish()','finish','stop'):'<button disabled>'+ic('stop')+'Finish</button>'}</div></section></div>
- <div class="stats">${kp('Plan progress',pct(n/N()),n+' of '+N()+' days',ring(n/N(),'#0fa57c'),'go(1)')}${kp('Skills learned',pct(v),m+' of '+b+' at target',ring(v,'#6284e5'),'go(2)')}${kp('Current streak',run+' <span class="unit">'+(run===1?'day':'days')+'</span>','Best · '+best+(best===1?' day':' days'),'<span class="icon" style="color:#db761b;background:#fff1df">'+ic('flame')+'</span>',"showCalendar()")}${kp('Study time',hrs(total),allLogs+' timed session'+(allLogs===1?'':'s'),'<span class="icon clockicon" style="color:#8057c9;background:#f1ecff">'+ic('time')+'</span>','go(6)')}</div>
- <div class="grid charts"><section class="card"><div class="title"><h2>Study activity</h2><select aria-label="Chart range" data-change="range"><option value="7" ${range===7?'selected':''}>7 days</option><option value="14" ${range===14?'selected':''}>14 days</option><option value="28" ${range===28?'selected':''}>28 days</option><option value="0" ${!range?'selected':''}>Full plan</option></select></div><div class="legend"><i class="checked"></i>Logged hours <span id="period"></span></div><div class="chart" id="chart"></div></section>
+ return `<div class="grid"><section class="card hero"><div class="row"><div class="cap">${ic('target',17)} Day ${pad(i+1)} of ${N()}</div><span class="tag">Week ${week(i)+1}<em>·</em>${short()?esc(focus(i)):'Cybersecurity'}</span></div><h2>${esc(d.title)}</h2><p>${esc(d.study||d.task)}</p><div class="row actions">${btn(done(i)?'Completed':'Mark complete','toggleDay('+i+')','light','circle')}${btn('Details','editDay('+i+')','','book')}${t?.k===k?'':`<div class="step">${[-1,1].map(dir=>`<button aria-label="${dir<0?'Previous':'Next'} lesson" data-action="moveLesson(${dir})" ${i+dir<0||i+dir>=N()?'disabled':''}>${ic(dir<0?'left':'right')}</button>`).join('')}</div>`}</div></section>
+ <section class="card timer ${t?.since?'running':''}"><div class="line"><h2 class="row">${ic('timer',21)}Study timer</h2><div class="row"><span class="pill ${t?.since?'on':''}">${t?t.since?'Running':'Paused':'Ready'}</span>${btn('','focusClock()','plain quiet','expand','Focus mode')}</div></div><div><div class="clock" data-clock>${clock(elapsed())}</div><div class="center sub">${t&&t.k!==k?'Other plan · Day '+(t.i+1):'Day '+(i+1)+' &nbsp;·&nbsp; '+hrs(seconds(i))+' logged'}</div></div><div class="beats" aria-hidden="true">${Array.from({length:49},(_,j)=>`<i style="height:${Math.round(4+22*Math.pow(Math.sin(Math.PI*j/48),2)*(.55+.45*Math.sin(j*1.7)))}px;animation-delay:-${j*87}ms"></i>`).join('')}</div><div class="buttons">${t?btn(t.since?'Pause':'Resume','pause()','primary',t.since?'pause':'play'):btn('Start','begin('+i+')','primary','play')}${t?btn('Finish','finish()','finish','stop'):'<button disabled>'+ic('stop')+'Finish</button>'}</div></section></div>
+ <div class="stats">${kp('Plan progress',pct(n/N()),n+' of '+N()+' days',ring(n/N(),'#6558ed'),'go(1)')}${kp('Skills learned',pct(v),m+' of '+b+' at target',ring(v,'#149d97'),'go(2)')}${kp('Current streak',run+' <span class="unit">'+(run===1?'day':'days')+'</span>','Best · '+best+(best===1?' day':' days'),'<span class="icon" style="color:#db761b;background:#fff1df">'+ic('flame')+'</span>',"showCalendar()")}${kp('Study time',hrs(total),allLogs+' timed session'+(allLogs===1?'':'s'),'<span class="icon clockicon" style="color:#8057c9;background:#f1ecff">'+ic('time')+'</span>','go(6)')}</div>
+ <div class="grid charts"><section class="card"><div class="title"><h2>Study activity</h2><select aria-label="Chart range" data-change="range"><option value="7" ${range===7?'selected':''}>7 days</option><option value="14" ${range===14?'selected':''}>14 days</option><option value="28" ${range===28?'selected':''}>28 days</option><option value="0" ${!range?'selected':''}>Full plan</option></select></div><div class="legend"><i class="series"></i>Logged hours <span id="period"></span></div><div class="chart" id="chart"></div></section>
  <section class="card" id="calendarCard"><div class="title"><h2>Daily streak</h2>${btn('View plan','go(1)','plain')}</div><div class="sub">${fmt(daydate(0))} – ${fmt(daydate(N()-1),{day:'numeric',month:'short',year:'numeric'})}</div>${calendar()}<div class="legend"><i class="checked"></i>Completed<i class="today"></i>Today<i></i>Open</div></section></div>
  <div class="pair"><section class="card"><div class="title"><h2>Up next</h2>${btn('Daily plan','go(1)','plain')}</div>${a.filter(j=>j!==i&&!done(j)).slice(0,3).map(j=>`<div class="line bartop"><div><small>Day ${j+1} · ${fmt(daydate(j))}</small>${esc(day(j).title)}</div>${btn('Open','editDay('+j+')')}</div>`).join('')||'No other unfinished days.'}</section>
  <section class="card"><div class="title"><h2>Career progress</h2>${btn('Applications','go(8)','plain')}</div>${[['Projects',p,DATA[pr()].length],['Interview answers ready',DATA.interviews.filter((_,j)=>value('interviews',j)==='Ready').length,30]].map(([t,u,l])=>`<div class="line bartop">${t}<b>${u} / ${l}</b></div>${bar(u/l)}`).join('')}<div class="sub bartop">${st.apps.filter(x=>x[4]).length} sent &nbsp;·&nbsp; ${st.apps.filter(x=>x[7]).length} interviews &nbsp;·&nbsp; ${st.apps.filter(x=>x[8]).length} offers</div></section></div>`
@@ -6969,8 +7015,10 @@ function calendar(){
 function draw(){
  let c=$('chart');if(!c)return;let count=range||N(),start=Math.max(0,Math.min(N()-count,Math.max(current(),idx(),...ids().filter(i=>seconds(i)))+1-count)),a=ids().slice(start,start+count),h=a.map(i=>seconds(i)/3600),max=Math.max(4,Math.ceil(Math.max(...h)/4)*4),W=c.clientWidth,H=c.clientHeight,w=W-43,b=H-31,x=i=>29+w*i/(count-1),y=i=>b-(b-12)*h[i]/max,pts=a.map((_,i)=>x(i)+','+y(i)).join(' ');
  $('period').textContent='· '+fmt(daydate(start))+' – '+fmt(daydate(start+count-1));
- c.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Logged study hours by plan day"><defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#10a579" stop-opacity=".26"/><stop offset="1" stop-color="#10a579" stop-opacity=".02"/></linearGradient></defs>${[0,1,2,3,4].map(j=>`<g transform="translate(0,${b-(b-12)*j/4})"><path d="M29 0h${w}" stroke="#dfe6eb" stroke-dasharray="4 4"/><text y="4" font-size="12" fill="#728392">${max*j/4}h</text></g>`).join('')}<polygon fill="url(#shade)" points="29,${b} ${pts} ${x(count-1)},${b}"/><polyline fill="none" stroke="#0b9a78" stroke-width="2.4" stroke-linejoin="round" points="${pts}"/>${a.map((i,j)=>`${count<=28?`<circle cx="${x(j)}" cy="${y(j)}" r="3.5" stroke="#0b9a78" fill="white" stroke-width="2"/>`:''}${j%Math.ceil(count/(W<380?5:7))===0?`<text y="${H-5}" x="${x(j)}" text-anchor="middle" font-size="12" fill="#627282">D${i+1}</text>`:''}`).join('')}</svg><div id="tip" class="tip" hidden></div>`;
- c.onpointermove=e=>{let j=Math.min(count-1,Math.max(0,Math.round((e.clientX-c.getBoundingClientRect().left-29)/w*(count-1))));let tip=$('tip');tip.textContent=fmt(daydate(a[j]))+' · '+clock(seconds(a[j]));tip.hidden=false;tip.style.left=Math.max(73,Math.min(W-73,x(j)))+'px';tip.style.top=y(j)-9+'px'};c.onpointerleave=()=>$('tip').hidden=true
+ c.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Logged study hours by plan day"><defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#7363ee" stop-opacity=".26"/><stop offset="1" stop-color="#7363ee" stop-opacity=".02"/></linearGradient></defs>${[0,1,2,3,4].map(j=>`<g transform="translate(0,${b-(b-12)*j/4})"><path d="M29 0h${w}" stroke="#dfe6eb" stroke-dasharray="4 4"/><text y="4" font-size="12" fill="#728392">${max*j/4}h</text></g>`).join('')}<polygon fill="url(#shade)" points="29,${b} ${pts} ${x(count-1)},${b}"/><polyline fill="none" stroke="#7363ee" stroke-width="2.4" stroke-linejoin="round" points="${pts}"/>${a.map((i,j)=>`${count<=28?`<circle cx="${x(j)}" cy="${y(j)}" r="3.5" stroke="#7363ee" fill="white" stroke-width="2"/>`:''}${j%Math.ceil(count/(W<380?5:7))===0?`<text y="${H-5}" x="${x(j)}" text-anchor="middle" font-size="12" fill="#627282">D${i+1}</text>`:''}`).join('')}</svg><div id="tip" class="tip" hidden></div>`;
+ const atPoint=e=>Math.min(count-1,Math.max(0,Math.round((e.clientX-c.getBoundingClientRect().left-29)/w*(count-1))));
+ c.onclick=e=>editDay(a[atPoint(e)]);
+ c.onpointermove=e=>{let j=atPoint(e);let tip=$('tip');tip.textContent=fmt(daydate(a[j]))+' · '+clock(seconds(a[j]));tip.hidden=false;tip.style.left=Math.max(73,Math.min(W-73,x(j)))+'px';tip.style.top=y(j)-9+'px'};c.onpointerleave=()=>$('tip').hidden=true
 }
 
 
@@ -6985,10 +7033,14 @@ function dialog(title,desc,html,cb,submit='Save changes',before=''){
  m.querySelector('form').onsubmit=e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));if(cb(o)===false)return;m.close();render();notice('Saved')};m.showModal();m.scrollTop=0
 }
 function closeModal(){$('modal').close()}
-function toggleDay(i){let old=done(i);update(k,i,{status:old?'Active':'Done'});if(!st.timer)selected=null;render();notice('Day '+(i+1)+(old?' reopened':' complete'))}
+function toggleDay(i){let old=done(i);update(k,i,{status:old?'Active':'Done'});if(!st.timer)selected=old?i:null;render();motion('.stats');notice('Day '+(i+1)+(old?' reopened':' complete'));if(!old&&document.querySelector){
+ const plan=k;
+ $('toast').insertAdjacentHTML('beforeend','<button class="plain" type="button">Undo</button>');
+ $('toast').querySelector('button').onclick=()=>{if(plan===k&&done(i))toggleDay(i)}
+}}
 function openFocus(i){let f=$('modal').querySelector('form');if(!f.reportValidity())return;f.requestSubmit();selected=i;go(0)}
 function editDay(i,fresh=0){
- let d=day(i),goals=short()?'45 min study · 75 min practice · 45 min project · 15 min review':DATA.long[i][6]+' hours planned',summary=`<div class="meta">${fmt(daydate(i))} · Week ${week(i)+1} · ${esc(focus(i))}</div>${fresh?`<div class="live">${ic('circle')} Session saved · ${clock(fresh)}</div>`:''}<div class="muted"><b>${esc(d.title)}</b><p>${esc(d.study)} ${esc(d.task)}</p><div class="space"></div><div class="row wrap">${link(d.label,d.url,'row')}<small>${goals}</small></div></div><small>${clock(timed(i))} timed · ${clock(seconds(i))} total. Add untimed work in minutes. Edit recorded time in Session log.</small>`;
+ let d=day(i),goals=short()?'45 min study · 75 min practice · 45 min project · 15 min review.':DATA.long[i][6]+' hours planned',summary=`<div class="meta">${fmt(daydate(i))} · Week ${week(i)+1} · ${esc(focus(i))}</div>${fresh?`<div class="live">${ic('circle')} Session saved · ${clock(fresh)}</div>`:''}<div class="muted"><b>${esc(d.title)}</b><p>${esc(d.study)} ${esc(d.task)}</p><div class="space"></div><div class="row wrap">${link(d.label,d.url,'row')}<small>${goals}</small></div></div><small>${clock(timed(i))} timed · ${clock(seconds(i))} total. Add untimed work in minutes. Edit recorded time in Session log.</small>`;
  dialog('Day '+(i+1),summary,field('status','Day status',d.status,daily)+field('extra','Manual minutes',+(d.extra/60).toFixed(2),'number',false,'step="any" max="1440"')+field('note','What I learned / evidence',d.note,'area',true)+`<details class="wide"><summary class="textbutton">Edit lesson and resource</summary><div class="fields">${field('title','Topic',d.title,'text',true,'required')}${short()?'':field('study','Study',d.study,'area',true)}${field('task','Exercise / project task',d.task,'area',true)}${field('label','Resource name',d.label,'text',true)}${field('url','Resource URL',d.url,'url',true)}</div></details>`,
  o=>{o.extra=Math.round(+o.extra*60);update(k,i,o);if(o.status==='Done')selected=null;else if(fresh)selected=i},'Save day',st.timer?'':btn('Save & select for timer','openFocus('+i+')','','timer'))
 }
@@ -7023,7 +7075,7 @@ function reminder(r){if(['Closed','Rejected','Withdrawn','Offer'].includes(r[5])
 const summary=(text,end='',desc='')=>`<div class="card strip"><div class="line"><h2>${text}</h2>${end}</div>${desc?'<div class="desc">'+desc+'</div>':''}</div>`;
 function section(){
  let key=types(),intro='',a=DATA[key],filters=[],other=[],all='All areas',second='All statuses';
- if(page===1){let n=ids().filter(done).length;intro=summary(n+' of '+N()+' days completed',btn('Next unfinished','nextDay()','','calendar'),`${bar(n/N())}<div class="space"></div>${short()?'45 min study · 75 min practice · 45 min project · 15 min review':'Follow the daily study and project tasks. Log your own work and evidence.'} Use your own systems or permitted sample data. Keep private evidence secure.`);filters=Array.from({length:Math.ceil(N()/7)},(_,i)=>'Week '+(i+1));all='All weeks';other=daily}
+ if(page===1){let n=ids().filter(done).length;intro=summary(n+' of '+N()+' days completed',btn('Next unfinished','nextDay()','','calendar'),`${bar(n/N())}<div class="space"></div>${short()?'45 min study · 75 min practice · 45 min project · 15 min review.':'Follow the daily study and project tasks. Log your own work and evidence.'} Use your own systems or permitted sample data. Keep private evidence secure.`);filters=Array.from({length:Math.ceil(N()/7)},(_,i)=>'Week '+(i+1));all='All weeks';other=daily}
  if(page===2){let [v,m,b]=skillsStats();intro=summary(pct(v)+' learned',`<b>${m} / ${b} at target</b>`,bar(v)+'<div class="space"></div>'+(short()?'Rate each skill from 0 to 5. Each skill earns up to 100% of its target. P0 is essential, P1 strengthens your application and P2 adds specialization.':'Mark Independent when you can repeat the check without help and explain the result.'));filters=[...new Set(a.map(r=>r[0]))];other=states[key];second='All levels';
  let grouped=filters.map(group=>{let values=a.map((r,i)=>r[0]===group?credit(i):null).filter(n=>n!==null),v=sum(values)/values.length;return `<div><div class="line bartop">${esc(group)} <b>${pct(v)}</b></div>${bar(v)}</div>`}).join('');intro+=`<details class="card smallview"><summary class="textbutton">Progress by area</summary><div class="pair">${grouped}</div></details>`}
  if(page===3){intro=summary(a.filter((r,i)=>value(key,i)==='Done').length+' of '+a.length+' milestones finished',btn('Assessment','go(9)'),'Check each deliverable before marking it done. Keep real reports private and share only approved, sanitized examples.');filters=[...new Set(a.map(r=>r[short()?3:0]))];all=short()?'All priorities':'All projects';other=states[key]}
@@ -7085,7 +7137,7 @@ function valid(b){
 async function importFile(file){if(!file)return;try{if(file.size>950000){notice('Backup exceeds the 950 KB import limit.');return}let b=JSON.parse(await file.text());if(!valid(b))throw Error();if(confirm('Replace progress for both plans with this backup?')){st=b;selected=null;save();go(0);notice('Backup restored')}}catch{notice('Choose a valid Studylog JSON backup.')}finally{if($('importFile'))$('importFile').value=''}}
 $('page').innerHTML='<h1>Studylog</h1><p>Opening your study plan…</p>';bindControls();boot();window.addEventListener('beforeunload',e=>{if(hosted&&dirty){e.preventDefault();e.returnValue=true}});
 setInterval(liveTick,500);setInterval(()=>{if(!document.hidden&&hosted&&(dirty||!rev||quotaRetryAt))sync()},20000);
-window.addEventListener('resize',draw);window.addEventListener('online',sync);
+window.addEventListener('resize',()=>{if(window.innerWidth>1050&&document.body.classList.contains('open'))drawer(false);draw()});window.addEventListener('online',sync);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){liveTick();sync()}});
 window.addEventListener('storage',e=>{if(!hosted&&e.key===KEY&&!busy&&!$('modal').open){restore();selected=null;render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});

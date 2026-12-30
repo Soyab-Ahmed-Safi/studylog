@@ -21,3 +21,11 @@ Account mode uses one document for both plans. Keep notes short. Sign out on sha
 
 ## Development
 Run `python3 -m http.server 8080 --directory docs` and visit http://localhost:8080 . No build step is required. Run `node check.cjs` to check default content, guest storage and timer behavior. Use the Firebase Emulator Suite or two separate test accounts to verify the deployed access rules before enabling public Google sign-in. Inter is distributed with its license in docs/OFL.txt.
+
+## Navigation and focus
+
+Press Ctrl+K or ⌘K to search pages and lessons. Use the arrow keys and Enter to open a result. On phones, tap the magnifier for search or More for the full menu. Use the expand icon on the study timer to enter focus mode. Closing focus mode leaves the timer running. Finish records the session and opens the lesson editor. Tap an activity chart point or streak dot to edit that day.
+
+## Interface checks
+
+Run `node check.cjs` and `node security-check.cjs`. With Playwright and Chromium installed, run `node ui-check.cjs` from the repository root for the guest interaction and viewport tests. Set CHROMIUM_PATH to use an existing Chromium executable. The browser test runs with local fixtures and never signs in.
