@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  match /progress/{uid} {
+   function owns() {
+    return request.auth != null && request.auth.uid == uid
+       && request.auth.token.firebase.sign_in_provider == 'google.com';
+   }
+   function valid() {
+    return request.resource.data.keys().hasOnly(['revision','body'])
+       && request.resource.data.revision is int
+       && request.resource.data.body is string
+       && request.resource.data.body.size() < 950000;
+   }
+   allow get, delete: if owns();
+   allow create: if owns() && valid() && request.resource.data.revision == 1;
+   allow update: if owns() && valid() && request.resource.data.revision == resource.data.revision + 1;
+  }
+ }
+}

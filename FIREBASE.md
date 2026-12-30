@@ -1,0 +1,15 @@
+# Direct Google sign-in for GitHub Pages
+
+Guest mode works before setup. Google sign-in requires an owner-controlled Firebase project. The public web configuration identifies that project. A service account or private key is never needed in this repository.
+
+1. Open [Firebase Console](https://console.firebase.google.com/), create a project and register a Web app called Studylog. Firebase Hosting is optional because GitHub Pages serves the site.
+2. Under Authentication, enable the Google provider. Set a support email you control. Add soyab-ahmed-safi.github.io under Authentication settings, Authorized domains. Use only the host. Add localhost only if needed for local testing.
+3. Create the default Cloud Firestore database in production mode and select a suitable region. Use a dedicated project. Paste firestore.rules into Firestore → Rules and publish. Alternatively, with the Firebase CLI authenticated to the correct new project, run `firebase deploy --only firestore:rules --project YOUR_PROJECT_ID` at the repo root. The supplied rules restrict each Google account to its own progress document, deny listing, and enforce revision increments. Do not use open test rules.
+4. From Project settings → General → Your apps, copy the public firebaseConfig object. Replace null in docs/config.js with that object and keep the variable name firebaseConfig. Include the project's apiKey, authDomain, projectId and appId. Do not paste a service account, private key, OAuth secret, password or access token. Review Google Cloud API restrictions for the actual hosting domain.
+5. Commit docs/config.js and wait for the Pages deployment. Click Sign in and then Sign in with Google. The app loads the Firebase SDK from Google's CDN only on configured copies. Browser popup permissions may be needed.
+6. Test a guest session, refresh and confirm the timer survives. Sign into a test account, copy guest progress only if intended, wait for Synced and verify on a second device. Sign out and check a different account cannot see that record. In Firestore Rules Playground, check that an unauthenticated request, a different UID and a collection list are denied. Check own reads and writes with the Google provider. Review usage and quotas before sharing widely.
+
+## Record and privacy model
+Each Google user owns progress/{uid}. The record contains a numeric revision and serialized progress (notes, plan dates, skill ratings, job entries and timer history). Project administrators can access the database. The app does not request Google Drive access. Publish a privacy notice with an owner contact and a deletion process before collecting other people's data. To honor deletion requests, verify account ownership and remove both the progress document and the Authentication entry. Guest records remain on their respective devices.
+
+[Google authentication](https://firebase.google.com/docs/auth/web/google-signin) · [Firestore access conditions](https://firebase.google.com/docs/firestore/security/rules-conditions) · [Pages publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)

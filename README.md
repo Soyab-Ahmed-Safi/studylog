@@ -1,2 +1,19 @@
-# studylog
-Cybersecurity study planner with daily exercises, a session timer, streaks, skill tracking and optional account sync.
+# Studylog
+A cybersecurity learning tracker with a 90-day and a 24-week plan, session timer, skill ratings, weekly reports, interview practice and an application log.
+
+## Publish on GitHub Pages
+1. Put the files in this folder at the root of the studylog repository. Keep the docs directory intact. Never upload personal backups or private reports.
+2. In repository Settings, open Pages. Choose Deploy from a branch, main and /docs. Save.
+3. Use the Pages URL shown by GitHub. For Soyab-Ahmed-Safi/studylog the default address is https://soyab-ahmed-safi.github.io/studylog/ .
+4. Edit lessons in the DATA object of docs/app.js. Keep existing item order and IDs stable because progress refers to row numbers. Avoid changing the guest storage key. Push the edits to main. After the Pages deployment, open or refresh the same URL to load the update. Local edits and edits to personal progress do not publish code.
+
+## Optional Google sign-in
+See [Firebase setup](FIREBASE.md). Visitors can start without an account. When Firebase is not configured the sign-in panel explains how to use the separately hosted version. That version supports ChatGPT authentication including Continue with Google. It is an independent deployment with separate storage.
+
+## Data
+Guest mode uses localStorage in the current browser. Browser clearing, a new domain or a private window can erase or isolate that data. The guest workspace is visible to others using the same browser profile. Claim a guest copy only on a device you trust. Sign-in opens an account workspace and never silently transfers the guest record. Use Account & sync to explicitly copy a guest record into the signed-in account. This replaces both account plans. Export a backup first. A second person on the same browser can still see the guest workspace after sign-out.
+
+Account mode uses one document for both plans. Keep notes short. Sign out on shared devices, wait for Synced before switching devices and use Settings to export a JSON backup before resolving a conflict. CSV exports cover only the current daily plan. Avoid including passwords, real security reports or sensitive personal records.
+
+## Development
+Run `python3 -m http.server 8080 --directory docs` and visit http://localhost:8080 . No build step is required. Run `node check.cjs` to check default content, guest storage and timer behavior. Use the Firebase Emulator Suite or two separate test accounts to verify the deployed access rules before enabling public Google sign-in. Inter is distributed with its license in docs/OFL.txt.
