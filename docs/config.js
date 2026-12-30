@@ -7,3 +7,6 @@ const firebaseConfig = {
   messagingSenderId: "869556140574",
   appId: "1:869556140574:web:8fdb8867ca028abb1f8c0f"
 };
+
+// Public site identifier for the registered GitHub Pages domain.
+const appCheckSiteKey = '6LcKHlUuAAAAANl0wttIs1-3Ix8dVNm4-HWoAg-3';

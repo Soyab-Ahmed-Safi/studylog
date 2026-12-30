@@ -6843,7 +6843,7 @@ function useAccount(id){
 async function boot(){
  try{
  if(typeof firebaseConfig!=='undefined'&&firebaseConfig?.projectId){
- const {connect}=await import('./google.js?v='+Date.now().toString(36));cloud=await connect(firebaseConfig);useAccount(cloud.id());cloud.watch(id=>{if(account!==id)location.reload()});return
+ const {connect}=await import('./google.js?v='+Date.now().toString(36));cloud=await connect(firebaseConfig,typeof appCheckSiteKey==="string"?appCheckSiteKey:null);useAccount(cloud.id());cloud.watch(id=>{if(account!==id)location.reload()});return
  }
  }catch(error){console.warn('Account setup failed',error.code||error.name);authFailure=true}
  useAccount(null);if(authFailure)notice('Account unavailable. Using separate guest storage.')
@@ -6855,8 +6855,10 @@ function restore(){if(hosted)return;try{let raw=JSON.parse(localStorage.getItem(
 function cache(){if(hosted)return;try{localStorage.setItem(KEY,JSON.stringify({st,rev,dirty}));localStorage.setItem(KEY+'plan',k);savedOK=true}catch{savedOK=false}}
 function status(t){saveText=t;if($('cloudStatus'))$('cloudStatus').textContent=t;if($('status'))$('status').textContent=t}
 function save(){dirty=hosted;cache();if(hosted){status(conflict?'Sync conflict':'Saving…');sync()}else status(savedOK?'Saved locally':'Export to save')}
+let quotaRetryAt=0,quotaDelay=0;
 async function sync(){
  if(!hosted||busy||conflict||!navigator.onLine){if(!navigator.onLine&&hosted){status('Offline · unsynced');if(!accountReady)render()}return}
+ if(Date.now()<quotaRetryAt){status('Cloud limit · sync paused');return}
  busy=true;let again=false;
  try{
  let sending=dirty,payload=JSON.stringify(st),base=rev;
@@ -6864,13 +6866,22 @@ async function sync(){
  let r=await requestStudy({cache:'no-store',...(sending?{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({rev,st})}:{})});
  if(r.status===401){if(!dirty)location.reload();else{status('Sign in again');notice('Session changed. Export a backup before reloading.')}return}if(!r.ok&&r.status!==409)throw Error();
  let o=await r.json();if(!Number.isSafeInteger(o.rev)||o.rev<0||o.st&&!valid(o.st))throw Error();
- accountReady=true;if(!sending&&!o.rev&&!dirty&&!rev){dirty=true;again=true;render()}else if(sending&&r.ok){rev=o.rev;dirty=payload!==JSON.stringify(st);cache();again=dirty}
+ quotaDelay=quotaRetryAt=0;accountReady=true;if(!sending&&!o.rev&&!dirty&&!rev){dirty=true;again=true;render()}else if(sending&&r.ok){rev=o.rev;dirty=payload!==JSON.stringify(st);cache();again=dirty}
  else if(o.rev>base||r.status===409){
  if(dirty&&JSON.stringify(st)!==JSON.stringify(o.st)){conflict=true;status('Sync conflict');notice('Two devices edited this plan. Open Settings to choose a copy.');if(page===10)render();return}
  if(!$('modal').open||dirty||!rev){rev=o.rev;st=o.st||initial();dirty=false;cache();if(started)render()}
  }else if(dirty)again=true;
  status(dirty?'Saving…':'Synced')
- }catch{status('Sync pending');if(!accountReady)render();if(!rev&&!dirty)notice('Account data unavailable. Check your connection and try again.')}
+ }catch(error){
+ if(error?.code==='resource-exhausted'||error?.code==='firestore/resource-exhausted'){
+  quotaDelay=Math.min(900000,quotaDelay?quotaDelay*2:60000);
+  quotaRetryAt=Date.now()+quotaDelay;
+  status('Cloud limit · sync paused');
+  if(!accountReady)render();
+  notice(dirty?'Cloud limit reached. Keep this tab open and export unsynced changes.':'Cloud limit reached. Sync will retry automatically.');
+  return
+ }
+ status('Sync pending');if(!accountReady)render();if(!rev&&!dirty)notice('Account data unavailable. Check your connection and try again.')}
  finally{busy=false;if(again)setTimeout(sync,50)}
 }
 async function resolveCopy(useLocal){try{let r=await requestStudy({cache:'no-store'});if(!r.ok)throw Error();let o=await r.json();if(!Number.isSafeInteger(o.rev)||o.rev<0||o.st&&!valid(o.st))throw Error();if(!confirm(useLocal?'Replace synced progress with this device’s copy?':'Discard unsynced edits on this device and use synced progress?'))return;rev=o.rev;conflict=false;if(useLocal)save();else{st=o.st||initial();dirty=false;cache();status('Synced')}selected=null;render()}catch{notice('Connect to the internet and try again.')}}
@@ -7073,7 +7084,7 @@ function valid(b){
 }
 async function importFile(file){if(!file)return;try{if(file.size>950000){notice('Backup exceeds the 950 KB import limit.');return}let b=JSON.parse(await file.text());if(!valid(b))throw Error();if(confirm('Replace progress for both plans with this backup?')){st=b;selected=null;save();go(0);notice('Backup restored')}}catch{notice('Choose a valid Studylog JSON backup.')}finally{if($('importFile'))$('importFile').value=''}}
 $('page').innerHTML='<h1>Studylog</h1><p>Opening your study plan…</p>';bindControls();boot();window.addEventListener('beforeunload',e=>{if(hosted&&dirty){e.preventDefault();e.returnValue=true}});
-setInterval(liveTick,500);setInterval(()=>{if(!document.hidden&&hosted&&(dirty||!rev))sync()},20000);
+setInterval(liveTick,500);setInterval(()=>{if(!document.hidden&&hosted&&(dirty||!rev||quotaRetryAt))sync()},20000);
 window.addEventListener('resize',draw);window.addEventListener('online',sync);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){liveTick();sync()}});
 window.addEventListener('storage',e=>{if(!hosted&&e.key===KEY&&!busy&&!$('modal').open){restore();selected=null;render()}});

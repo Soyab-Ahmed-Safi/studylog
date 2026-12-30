@@ -2,8 +2,16 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
 import {getFirestore,doc,getDocFromServer,runTransaction} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
-export async function connect(config){
- const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app);
+import {initializeAppCheck,ReCaptchaEnterpriseProvider} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js';
+export async function connect(config,siteKey){
+ const app=initializeApp(config);
+ if(siteKey){
+  initializeAppCheck(app,{
+   provider:new ReCaptchaEnterpriseProvider(siteKey),
+   isTokenAutoRefreshEnabled:true
+  });
+ }
+ const auth=getAuth(app),db=getFirestore(app);
  await auth.authStateReady();
  function id(){return auth.currentUser?.uid||null}
  const unpack=snap=>snap.exists()?{rev:snap.data().revision,st:JSON.parse(snap.data().body)}:{rev:0,st:null};

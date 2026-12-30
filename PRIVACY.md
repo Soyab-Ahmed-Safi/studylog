@@ -9,3 +9,5 @@ If you copy guest progress into an account, that replaces the existing account p
 Use the support contact shown by Google during sign-in for help or to request removal of your account and progress. Do not post account details in public issues. Removing site data does not delete your cloud data.
 
 GitHub Pages serves the site. Firebase handles sign-in and cloud storage. No optional Google Analytics tracking is enabled. External learning resources have their own privacy practices.
+
+Studylog uses Firebase App Check with Google reCAPTCHA Enterprise to help identify automated traffic. Google may process device and browser signals when the tracker opens, including in guest mode. Guest study records stay on your device unless you explicitly copy them to an account. See Google's [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms).
