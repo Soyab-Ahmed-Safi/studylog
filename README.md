@@ -1,7 +1,11 @@
 # Studylog
+
+[Open Studylog](https://soyab-ahmed-safi.github.io/studylog/) · [Privacy and storage](PRIVACY.md)
 A cybersecurity learning tracker with a 90-day and a 24-week plan, session timer, skill ratings, weekly reports, interview practice and an application log.
 
-## Publish on GitHub Pages
+## Publish your own copy on GitHub Pages
+
+Set docs/config.js to `const firebaseConfig = null;` before deploying a fork. Configure your own Firebase project if you want Google sign-in.
 1. Put the files in this folder at the root of the studylog repository. Keep the docs directory intact. Never upload personal backups or private reports.
 2. In repository Settings, open Pages. Choose Deploy from a branch, main and /docs. Save.
 3. Use the Pages URL shown by GitHub. For Soyab-Ahmed-Safi/studylog the default address is https://soyab-ahmed-safi.github.io/studylog/ .

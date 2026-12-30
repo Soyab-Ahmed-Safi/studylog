@@ -6808,7 +6808,7 @@ const link=(txt,url,cl='')=>/^https?:\/\//i.test(url)?`<a class="${cl}" href="${
 const pad=n=>String(n).padStart(2,'0'),sum=a=>a.reduce((a,b)=>a+b,0),pct=n=>+(n*100).toFixed(1)+'%',clock=s=>[Math.floor(s/3600),Math.floor(s/60)%60,Math.floor(s%60)].map(pad).join(':'),hrs=s=>s<60&&s>0?Math.floor(s)+'s':Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m';
 const today=(d=Date.now())=>new Date(d-new Date(d).getTimezoneOffset()*60000).toISOString().slice(0,10),shift=(d,i)=>new Date(Date.parse(d)+i*86400000).toISOString().slice(0,10),fmt=(d,o={day:'numeric',month:'short'})=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{...o,timeZone:'UTC'}),daydate=i=>shift(st[k+'start']||today(),i);
 const guestKey='studylog-public-guest-v1';
-let account=null, cloud=null, hosted=false, KEY=guestKey, authFailure=false;
+let accountReady=false,account=null, cloud=null, hosted=false, KEY=guestKey, authFailure=false;
 function accountPanel(){
  return '<div class="profile"><div class="avatar">'+ic(hosted?'circle':'book')+'</div><div class="grow"><b>'+ (hosted?'My account':'Guest mode')+'</b><small id="status" onclick="go(10)">'+esc(saveText)+'</small></div></div><div class="space"></div>'+btn(hosted?'Account & sync':'Sign in to sync','accountBox()','primary accountBtn')
 }
@@ -6819,8 +6819,8 @@ function accountBox(){
  drawer(false);
  const m=$('modal');
  const button=hosted?(nativeSite?'<a class="button primary" target="_top" href="/signout-with-chatgpt?return_to=%2F">Sign out</a>':btn('Sign out','logout()','primary')):nativeSite?'<a class="button primary" href="/signin-with-chatgpt?return_to=%2F" target="_top">Sign in with ChatGPT</a>':cloud?btn('Sign in with Google','login()','primary'):'<a class="button primary" href="https://studylog-cybersecurity.sabbir-ahmed-0208.chatgpt.site" target="_blank" rel="noopener">Open hosted version</a>';
- const details=hosted?'Progress syncs to your account. Anyone using this browser while signed in can access it. Sign out on shared devices.':nativeSite?'Select Continue with Google on the ChatGPT sign-in page to sync across devices. This uses a ChatGPT account. You can also keep studying as a guest.':cloud?'Use your Google account to save progress and resume on your other devices.':'Google sign-in is not configured on this copy. Study as a guest or use the hosted version with a ChatGPT account. Use Settings to transfer a backup.';
- m.innerHTML='<div class="card"><div class="title"><h2>'+(hosted?'Account & sync':'Save your progress')+'</h2>'+btn('','closeModal()','plain','close','Close')+'</div><p>'+esc(details)+'</p><div class="muted">'+(hosted?'Sync status · '+esc(saveText):'Guest progress stays in this browser. Clearing site data can erase it. Account and guest records are separate. You can copy guest progress after signing in.')+'</div>'+(hosted&&guestData()?btn('Copy guest progress into account','copyGuest()')+'<div class="space"></div>':'')+(hosted&&(dirty||conflict)?'<p>Sync pending. Resolve conflicts or export a backup in Settings before signing out.</p>':'')+'<div class="row wrap end">'+btn(hosted?'Back':'Continue as guest','closeModal()')+button+'</div></div>';m.showModal()
+ const details=hosted?'Progress syncs to your account. Anyone using this browser while signed in can access it. Sign out on shared devices.':nativeSite?'Select Continue with Google on the ChatGPT sign-in page to sync across devices. This uses a ChatGPT account. You can also keep studying as a guest.':cloud?'Use your Google account to save progress and resume on your other devices. Refresh an open tab to load changes from another device.':'Google sign-in is not configured on this copy. Study as a guest or use the hosted version with a ChatGPT account. Use Settings to transfer a backup.';
+ m.innerHTML='<div class="card"><div class="title"><h2>'+(hosted?'Account & sync':'Save your progress')+'</h2>'+btn('','closeModal()','plain','close','Close')+'</div><p>'+esc(details)+'</p><a class="tiny" href="https://github.com/Soyab-Ahmed-Safi/studylog/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy and storage</a><div class="muted">'+(hosted?'Sync status · '+esc(saveText):'Guest progress stays in this browser. Clearing site data can erase it. Account and guest records are separate. You can copy guest progress after signing in.')+'</div>'+(hosted&&guestData()?btn('Copy guest progress into account','copyGuest()')+'<div class="space"></div>':'')+(hosted&&(dirty||conflict)?'<p>Sync pending. Resolve conflicts or export a backup in Settings before signing out.</p>':'')+'<div class="row wrap end">'+btn(hosted?'Back':'Continue as guest','closeModal()')+button+'</div></div>';m.showModal()
 }
 function copyGuest(){
  let g=guestData();if(!g||dirty||conflict||busy||saveText!=='Synced'){alert('Wait for sync to finish first.');return}
@@ -6839,7 +6839,7 @@ function useAccount(id){
  st=initial();rev=0;dirty=conflict=false;selected=null;restore();
  if(!hosted)cache();
  saveText=hosted?'Connecting…':savedOK?'Saved on device':'Export to save';
- started=true;render();sync()
+ started=true;accountReady=!hosted;render();sync()
 }
 async function boot(){
  try{
@@ -6855,23 +6855,23 @@ const initial=()=>({v:1,shortstart:today(),longstart:today(),logs:[],apps:DATA.a
 let st=initial(),rev=0,dirty=false,busy=false,saveText='',savedOK=true,k='short',page=0,sub=0,query='',filter='',filter2='',range=14,selected=null,toastId,tickDate=today(),conflict=false,started=false;
 function restore(){if(hosted)return;try{let raw=JSON.parse(localStorage.getItem(KEY));if(raw&&valid(raw.st)){st=raw.st;rev=raw.rev;dirty=raw.dirty}k=localStorage.getItem(KEY+'plan')==='long'?'long':'short'}catch{savedOK=false}}
 function cache(){if(hosted)return;try{localStorage.setItem(KEY,JSON.stringify({st,rev,dirty}));localStorage.setItem(KEY+'plan',k);savedOK=true}catch{savedOK=false}}
-function status(t){saveText=t;if($('status'))$('status').textContent=t}
+function status(t){saveText=t;if($('cloudStatus'))$('cloudStatus').textContent=t;if($('status'))$('status').textContent=t}
 function save(){dirty=hosted;cache();if(hosted){status(conflict?'Sync conflict':'Saving…');sync()}else status(savedOK?'Saved locally':'Export to save')}
 async function sync(){
- if(!hosted||busy||conflict||!navigator.onLine){if(!navigator.onLine&&hosted)status('Offline · unsynced');return}
+ if(!hosted||busy||conflict||!navigator.onLine){if(!navigator.onLine&&hosted){status('Offline · unsynced');if(!accountReady)render()}return}
  busy=true;let again=false;
  try{
  let sending=dirty,payload=JSON.stringify(st),base=rev;
  let r=await requestStudy({cache:'no-store',...(sending?{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({rev,st})}:{})});
  if(r.status===401){if(!dirty)location.reload();else{status('Sign in again');notice('Session changed. Export a backup before reloading.')}return}if(!r.ok&&r.status!==409)throw Error();
  let o=await r.json();if(!Number.isInteger(o.rev)||o.st&&!valid(o.st))throw Error();
- if(!sending&&!o.rev&&!dirty&&!rev){dirty=true;again=true}else if(sending&&r.ok){rev=o.rev;dirty=payload!==JSON.stringify(st);cache();again=dirty}
+ accountReady=true;if(!sending&&!o.rev&&!dirty&&!rev){dirty=true;again=true;render()}else if(sending&&r.ok){rev=o.rev;dirty=payload!==JSON.stringify(st);cache();again=dirty}
  else if(o.rev>base||r.status===409){
  if(dirty&&JSON.stringify(st)!==JSON.stringify(o.st)){conflict=true;status('Sync conflict');notice('Two devices edited this plan. Open Settings to choose a copy.');if(page===10)render();return}
- if(!$('modal').open||dirty){rev=o.rev;st=o.st||initial();dirty=false;cache();if(started)render()}
+ if(!$('modal').open||dirty||!rev){rev=o.rev;st=o.st||initial();dirty=false;cache();if(started)render()}
  }else if(dirty)again=true;
  status(dirty?'Saving…':'Synced')
- }catch{status('Sync pending');if(!$('modal').open&&started&&page===10)render()}
+ }catch{status('Sync pending');if(!accountReady)render();if(!rev&&!dirty)notice('Account data unavailable. Check your connection and try again.')}
  finally{busy=false;if(again)setTimeout(sync,50)}
 }
 async function resolveCopy(useLocal){try{let r=await requestStudy({cache:'no-store'});if(!r.ok)throw Error();let o=await r.json();if(!Number.isInteger(o.rev)||o.st&&!valid(o.st))throw Error();if(!confirm(useLocal?'Replace synced progress with this device’s copy?':'Discard unsynced edits on this device and use synced progress?'))return;rev=o.rev;conflict=false;if(useLocal)save();else{st=o.st||initial();dirty=false;cache();status('Synced')}selected=null;render()}catch{notice('Connect to the internet and try again.')}}
@@ -6889,9 +6889,10 @@ function jumpTimer(){if(!st.timer)return;k=st.timer.k;selected=st.timer.i;cache(
 function finish(){if(!st.timer)return;let t=st.timer;k=t.k;selected=t.i;let sec=Math.max(1,elapsed());st.logs.unshift({k,i:t.i,start:t.start,end:Date.now(),sec});st.timer=null;save();go(0);editDay(t.i,sec)}
 function liveTick(){let s=elapsed();for(let e of document.querySelectorAll('[data-clock]'))e.textContent=clock(s);if(tickDate!==today()&&!$('modal').open){tickDate=today();selected=null;render()}}
 function render(){
+ if(hosted&&!accountReady){$('sidebar').innerHTML=brand;$('page').innerHTML='<div class="card"><h2>Opening your account</h2><p class="desc">'+esc(saveText)+'</p><div class="space"></div><div class="row">'+btn('Retry','sync()')+btn('Account','accountBox()')+'</div></div>';return}
  const a=(n)=>`<a href="#${n}" onclick="go(${n});return false" class="${page===n?'sel':''}" ${page===n?'aria-current="page"':''}>${ic(nav[n][1])}${nav[n][0]}</a>`;
  $('sidebar').innerHTML=brand+`<nav><div class="group">Workspace</div>${[0,1,2,3,4,5,6].map(a).join('')}<div class="group">Career</div>${[7,8,9].map(a).join('')}</nav><div class="foot">${st.timer&&page!==0?`<button class="live" onclick="jumpTimer()">${ic('timer')} <span data-clock>${clock(elapsed())}</span></button>`:''}<nav>${a(10)}</nav>${accountPanel()}</div>`;
- $('page').innerHTML=`<div class="mobile headbar">${brand}<div class="row">${!st.timer?btn(hosted?'Account':'Sign in','accountBox()','plain'):''}${st.timer&&page?btn('<span data-clock>'+clock(elapsed())+'</span>','jumpTimer()','plain','timer'):''}${btn('','drawer(true)','','menu','Open navigation')}</div></div><div class="head"><div><h1>${nav[page][0]}</h1><div class="meta">${ic('calendar',16)}${fmt(today(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div></div><div class="row">${btn(hosted?'Account':'Sign in','accountBox()','plain accountLink')}<select aria-label="Study plan" onchange="changePlan(this.value)"><option value="short">90-day plan</option><option value="long" ${short()?'':'selected'}>24-week plan</option></select>${btn('','go(10)','','settings','Settings')}</div></div>${conflict&&page!==10?'<button class="strip" onclick="go(10)">Sync conflict · Choose a copy in Settings</button>':''}${page===0?dashboard():page===10?settings():section()}`;
+ $('page').innerHTML=`<div class="mobile headbar"><div>${brand}${hosted?'<small id="cloudStatus">'+esc(saveText)+'</small>':''}</div><div class="row">${!st.timer?btn(hosted?'Account':'Sign in','accountBox()','plain'):''}${st.timer&&page?btn('<span data-clock>'+clock(elapsed())+'</span>','jumpTimer()','plain','timer'):''}${btn('','drawer(true)','','menu','Open navigation')}</div></div><div class="head"><div><h1>${nav[page][0]}</h1><div class="meta">${ic('calendar',16)}${fmt(today(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div></div><div class="row">${btn(hosted?'Account':'Sign in','accountBox()','plain accountLink')}<select aria-label="Study plan" onchange="changePlan(this.value)"><option value="short">90-day plan</option><option value="long" ${short()?'':'selected'}>24-week plan</option></select>${btn('','go(10)','','settings','Settings')}</div></div>${conflict&&page!==10?'<button class="strip" onclick="go(10)">Sync conflict · Choose a copy in Settings</button>':''}${page===0?dashboard():page===10?settings():section()}`;
  if(page===0)draw();if($('list'))list()
 }
 function art(){
@@ -7046,7 +7047,7 @@ function valid(b){
 }
 async function importFile(file){if(!file)return;try{let b=JSON.parse(await file.text());if(!valid(b))throw Error();if(confirm('Replace progress for both plans with this backup?')){st=b;selected=null;save();go(0);notice('Backup restored')}}catch{notice('Choose a valid Studylog JSON backup.')}finally{if($('importFile'))$('importFile').value=''}}
 $('page').innerHTML='<h1>Studylog</h1><p>Opening your study plan…</p>';boot();window.addEventListener('beforeunload',e=>{if(hosted&&dirty){e.preventDefault();e.returnValue=true}});
-setInterval(liveTick,500);setInterval(()=>{if(!document.hidden&&(nativeSite||dirty))sync()},20000);
+setInterval(liveTick,500);setInterval(()=>{if(!document.hidden&&hosted&&(nativeSite||dirty||!rev))sync()},20000);
 window.addEventListener('resize',draw);window.addEventListener('online',sync);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){liveTick();sync()}});
 window.addEventListener('storage',e=>{if(!hosted&&e.key===KEY&&!busy&&!$('modal').open){restore();selected=null;render()}});
