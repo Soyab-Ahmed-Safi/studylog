@@ -117,8 +117,8 @@ dialog::backdrop{background:#15133555;backdrop-filter:blur(8px)}
  .dock svg{width:21px;height:21px}.dock .active{background:var(--pale);color:var(--green)}
  #toast{bottom:calc(93px + env(safe-area-inset-bottom))}
  .mobile.headbar{margin-bottom:20px}
- .mobile button{min-height:42px}
- .mobile button:last-child{width:42px;border-radius:50%}
+ .mobile button{min-height:44px}
+
  html{scroll-padding-bottom:110px}
 }
 @media(max-width:810px){
@@ -261,13 +261,13 @@ html{background-color:var(--paper)}
 }
 [data-theme=dark] .card.strip{background:linear-gradient(115deg,var(--panel),#22243a)}
 [data-theme=dark] .hero:before,[data-theme=dark] .zen:before{background-blend-mode:multiply}
-[data-theme=dark] :is(input,select,textarea,option),[data-theme=dark] button:where(:not(.plain,.primary,.finish,.live,.dot,.card,.hero *,.plans *,.tabs *,.dock *)){
+[data-theme=dark] :is(input,select,textarea,option),[data-theme=dark] button:where(:not(.plain,.primary,.finish,.live,.dot,.card,.hero *,.plans *,.tabs *,.dock *,.brand,.brandMenu)){
  background-color:var(--field);border-color:var(--line);color:var(--ink)
 }
 [data-theme=dark] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23c4c7dc' fill='none' stroke-width='1.7'/%3E%3C/svg%3E")}
 [data-theme=dark] ::placeholder{color:#a6abc5}
 [data-theme=dark] :is(.item,.kpi):hover{border-color:#595385}
-[data-theme=dark] button:hover:where(:enabled:not(.primary,.hero *,.dot,.plans *,.tabs *,.dock *,.finish,.zen *)){background-color:var(--hover)}
+[data-theme=dark] button:hover:where(:enabled:not(.primary,.hero *,.dot,.plans *,.tabs *,.dock *,.finish,.zen *,.brand,.brandMenu)){background-color:var(--hover)}
 [data-theme=dark] .timer button:disabled{background:#252739;color:#9296ad;border-color:transparent}
 [data-theme=dark] .timer .pill:not(.on){background:var(--field);color:var(--secondary)}
 [data-theme=dark] :is(.timer .pill.on,.live,.item .checked,select.done){background-color:#163d39;color:#79e9bf}
@@ -296,5 +296,123 @@ html{background-color:var(--paper)}
 @media(prefers-reduced-motion:no-preference){
  .changing-theme :is(body,aside,.card,.dock,dialog,.plans,.tabs,button:not(.dot),select,input,textarea,.desc,.sub,small,nav a,study-appearance,study-appearance label){
   transition:background-color .26s ease,color .21s ease,border-color .26s ease,transform .28s var(--spring)
+ }
+}
+
+/* One home target, with an adjacent disclosure in compact layouts. */
+:root{--settle:cubic-bezier(.22,.86,.24,1);--lift:cubic-bezier(.2,.92,.25,1.065)}
+.head h1:focus{outline:0}
+button.brand,button.brandMenu{
+ appearance:none;border:0;color:var(--ink);background:none;white-space:nowrap;
+ -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation;
+ -webkit-user-select:none;user-select:none
+}
+button.brand{min-height:44px;line-height:1.2;justify-content:flex-start}
+.brand .logo{transition:transform .32s var(--lift),box-shadow .28s}
+.brand:active .logo{transform:scale(.91);box-shadow:none}
+.brandGroup{display:flex;align-items:center}
+.brandMenu{padding:0;width:44px;margin-left:-3px}
+.brandMenu svg{
+ width:21px;height:21px;padding:3px;border-radius:50%;stroke-width:2.7;
+ background:var(--track);color:var(--sub);transition:transform .32s var(--lift),background-color .2s
+}
+.brandMenu:is(:active,[aria-expanded=true]) svg{transform:rotate(-180deg);background:var(--pale);color:var(--green)}
+.headbar>.row{gap:8px}
+.headbar>.row button{min-width:44px;border-radius:24px}
+.headbar>.row button:last-child{padding:0 13px;background:var(--pale);font-weight:610}
+.headbar #cloudStatus{font-size:11px;max-width:168px;overflow-wrap:anywhere}
+@media(hover:hover){
+ .brand:hover .logo{transform:translateY(-1px) scale(1.04)}
+ .brandMenu:hover svg{background:var(--pale);color:var(--green)}
+}
+@media(max-width:1050px){
+ .mobile.headbar{
+  position:sticky;top:0;z-index:2;min-height:56px;margin:0 -24px 15px;padding:0 24px;
+  background:var(--paper);background:color-mix(in srgb,var(--paper) 80%,transparent);
+  -webkit-backdrop-filter:saturate(165%) blur(22px);backdrop-filter:saturate(165%) blur(22px)
+ }
+ .mobile .brand{gap:9px;font-size:21px}
+ .mobile .brand .logo{width:33px;height:33px}
+ .mobile .brand .logo svg{width:23px;height:23px}
+ html{scroll-padding-top:70px}
+ #sidebar{
+  inset:9px auto calc(9px + env(safe-area-inset-bottom)) 9px;width:min(312px,calc(100vw - 46px));
+  padding:0 14px 18px;border-radius:27px;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;scroll-padding-top:66px;
+  border:1px solid #ffffff99;box-shadow:0 18px 64px #16163638,0 2px 8px #1312330d;
+  background:#fafafeed;-webkit-backdrop-filter:saturate(165%) blur(30px);backdrop-filter:saturate(165%) blur(30px);
+  transform-origin:26px 26px;transform:translate3d(-13px,-10px,0) scale(.92);opacity:0;pointer-events:none;
+  transition:opacity .16s ease-out,transform .23s var(--settle),visibility 0s .23s
+ }
+ [data-theme=dark] #sidebar{background:#1c1d2cf2;border-color:#ffffff21}
+ body.open #sidebar{
+  opacity:1;transform:none;visibility:visible;pointer-events:auto;
+  transition:opacity .17s ease-out,transform .39s var(--lift),visibility 0s
+ }
+ body:not(.open) #sidebar.swiped{transform:translate3d(-110%,0,0)}
+ body.open #sidebar.dragging,body.open #veil.dragging{transition:none}
+ .brandRow{
+  position:sticky;top:0;z-index:2;margin-inline:-14px;padding:10px 14px 6px;
+  background:#fafafef2;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)
+ }
+ [data-theme=dark] .brandRow{background:#1c1d2cf2}
+ .brandRow .brand{padding:0 4px}
+ .brandRow .plain{width:44px;height:44px;border-radius:50%;color:var(--sub)}
+ #sidebar .quick{margin-top:9px;min-height:44px}
+ #sidebar .group{margin-block:17px 6px}
+ #sidebar nav a{font-size:15px;min-height:44px;margin:1px 0}
+ body #veil,body.open #veil{
+  display:block!important;position:fixed;inset:0;z-index:4;background:#10102654;
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);transition:opacity .22s ease;
+ }
+ body:not(.open) #veil{opacity:0;pointer-events:none}
+ body.open #veil{opacity:1}
+ .dock{transition:opacity .2s,scale .35s var(--settle);transform-origin:0 50%}
+ body.open .dock{scale:.96;opacity:.62}
+}
+@media(max-width:680px){
+ .mobile.headbar{margin-inline:-15px;padding-inline:15px}
+}
+@media(max-width:365px){
+ .mobile .brand{font-size:18px;gap:6px}
+ .mobile .brand .logo{width:29px;height:29px}
+ .headbar>.row button:last-child{padding:0 8px;font-size:13px}
+ .mobile.headbar .row{gap:1px}
+}
+
+/* Only the selected control's backing moves. Text and hit areas stay put. */
+:is(.dock,.plans,.tabs,nav) :is(button,a){position:relative;isolation:isolate}
+:is(.dock,.plans,.tabs,nav) .highlight{
+ position:absolute;inset:0;z-index:-1;pointer-events:none;
+ border-radius:inherit;background:var(--pale);transform-origin:center
+}
+:is(.plans,.tabs) .highlight{background:var(--thumb);box-shadow:0 2px 6px #20234414}
+:root body :is(.dock,.plans,.tabs,nav) :is(button,a):has(>.highlight){
+ background:transparent;box-shadow:none;transition:none
+}
+@media(prefers-reduced-motion:no-preference){
+ button:enabled:active,nav a:active{transition-duration:.085s}
+ .dock button:active svg{transform:scale(.88)}
+ .dock button svg{transition:transform .3s var(--lift)}
+ .dock .active:has(.highlight) svg{animation:selectIcon .38s var(--settle)}
+ @keyframes selectIcon{0%{transform:scale(.91)}50%{transform:scale(1.09)}100%{transform:none}}
+ @supports (transition-behavior:allow-discrete){
+  dialog{
+   opacity:0;transform:translateY(9px) scale(.97);
+   transition:opacity .16s,transform .21s var(--settle),display .21s allow-discrete,overlay .21s allow-discrete
+  }
+  dialog[open]{
+   animation:none;opacity:1;transform:none;
+   transition:opacity .18s,transform .34s var(--lift),display .34s allow-discrete,overlay .34s allow-discrete
+  }
+  dialog::backdrop{opacity:0;transition:opacity .2s,display .2s allow-discrete,overlay .2s allow-discrete}
+  dialog[open]::backdrop{opacity:1}
+  @starting-style{
+   dialog[open]{opacity:0;transform:translateY(15px) scale(.955)}
+   dialog[open]::backdrop{opacity:0}
+  }
+  @media(max-width:680px){
+   dialog:not([open]){transform:translateY(100%)}
+   @starting-style{dialog[open]{transform:translateY(100%);opacity:1}}
+  }
  }
 }
