@@ -6819,7 +6819,7 @@ function accountBox(){
  drawer(false);
  const m=$('modal');
  const button=hosted?(nativeSite?'<a class="button primary" target="_top" href="/signout-with-chatgpt?return_to=%2F">Sign out</a>':btn('Sign out','logout()','primary')):nativeSite?'<a class="button primary" href="/signin-with-chatgpt?return_to=%2F" target="_top">Sign in with ChatGPT</a>':cloud?btn('Sign in with Google','login()','primary'):'<a class="button primary" href="https://studylog-cybersecurity.sabbir-ahmed-0208.chatgpt.site" target="_blank" rel="noopener">Open hosted version</a>';
- const details=hosted?'Progress syncs to your account. Anyone using this browser while signed in can access it. Sign out on shared devices.':nativeSite?'Select Continue with Google on the ChatGPT sign-in page to sync across devices. This uses a ChatGPT account. You can also keep studying as a guest.':cloud?'Use your Google account to save progress and resume on your other devices. Refresh an open tab to load changes from another device.':'Google sign-in is not configured on this copy. Study as a guest or use the hosted version with a ChatGPT account. Use Settings to transfer a backup.';
+ const details=hosted?'Progress syncs to your account. Anyone using this browser while signed in can access it. Sign out on shared devices.':nativeSite?'Select Continue with Google on the ChatGPT sign-in page to sync across devices. This uses a ChatGPT account. You can also keep studying as a guest.':cloud?'Use your Google account to save progress and resume on your other devices. Refresh an open tab to load changes from another device.':authFailure?'Google services could not load. Refresh to try again or continue with local progress.':'Google sign-in is not configured on this copy. Study as a guest or use the hosted version with a ChatGPT account. Use Settings to transfer a backup.';
  m.innerHTML='<div class="card"><div class="title"><h2>'+(hosted?'Account & sync':'Save your progress')+'</h2>'+btn('','closeModal()','plain','close','Close')+'</div><p>'+esc(details)+'</p><a class="tiny" href="https://github.com/Soyab-Ahmed-Safi/studylog/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy and storage</a><div class="muted">'+(hosted?'Sync status · '+esc(saveText):'Guest progress stays in this browser. Clearing site data can erase it. Account and guest records are separate. You can copy guest progress after signing in.')+'</div>'+(hosted&&guestData()?btn('Copy guest progress into account','copyGuest()')+'<div class="space"></div>':'')+(hosted&&(dirty||conflict)?'<p>Sync pending. Resolve conflicts or export a backup in Settings before signing out.</p>':'')+'<div class="row wrap end">'+btn(hosted?'Back':'Continue as guest','closeModal()')+button+'</div></div>';m.showModal()
 }
 function copyGuest(){
@@ -6845,9 +6845,9 @@ async function boot(){
  try{
  if(nativeSite){let r=await fetch('/api/session',{cache:'no-store'});if(!r.ok)throw Error();useAccount((await r.json()).id);return}
  if(typeof firebaseConfig!=='undefined'&&firebaseConfig?.projectId){
- const {connect}=await import('./google.js');cloud=await connect(firebaseConfig);useAccount(cloud.id());cloud.watch(id=>{if(account!==id)location.reload()});return
+ const {connect}=await import('./google.js?v='+Date.now().toString(36));cloud=await connect(firebaseConfig);useAccount(cloud.id());cloud.watch(id=>{if(account!==id)location.reload()});return
  }
- }catch{authFailure=true}
+ }catch(error){console.warn('Account setup failed',error.code||error.name);authFailure=true}
  useAccount(null);if(authFailure)notice('Account unavailable. Using separate guest storage.')
 }
 

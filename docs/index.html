@@ -17,6 +17,23 @@ aside{position:fixed;inset:0 auto 0 0;width:var(--side);display:flex;flex-direct
 @media(max-width:430px){.kpi .ring,.kpi .icon{width:27px;height:27px;right:8px;top:41px}.kpi strong{font-size:21px}.fields{grid-template-columns:minmax(0,1fr)}.head h1{font-size:23px}.item .controls select{max-width:160px}}
 .accountBtn{width:100%}.accountLink{padding:7px!important}@media(max-width:1050px){.accountLink{display:none}}.foot{padding-top:8px} .profile{padding-top:12px;margin-top:9px}</style></head><body>
 <div id="veil" onclick="drawer(false)"></div><aside id="sidebar"></aside><main><div id="page"></div></main><dialog id="modal"></dialog><div role="status" id="toast" hidden></div>
-<script src="./config.js"></script>
-<script src="./app.js"></script>
+<script>
+// Keep the published page in step with the files on GitHub Pages.
+(async () => {
+  const release = Date.now().toString(36);
+  const load = file => new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = './' + file + '?v=' + release;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.body.appendChild(script);
+  });
+  try {
+    await load('config.js');
+    await load('app.js');
+  } catch {
+    document.getElementById('page').textContent = 'Studylog could not load. Check your connection and reload the page.';
+  }
+})();
+</script>
 </body></html>
