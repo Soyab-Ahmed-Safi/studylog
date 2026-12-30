@@ -24,6 +24,8 @@ Run `python3 -m http.server 8080 --directory docs` and visit http://localhost:80
 
 ## Navigation and focus
 
+Choose **Light**, **Dark** or **System** below Search in the sidebar or in Settings → Appearance. On mobile, open More to see the sidebar. System is the default and follows device changes automatically. This preference stays in the current browser and applies to both guest and signed-in sessions.
+
 Press Ctrl+K or ⌘K to search pages and lessons. Use the arrow keys and Enter to open a result. On phones, tap the magnifier for search or More for the full menu. Use the expand icon on the study timer to enter focus mode. Closing focus mode leaves the timer running. Finish records the session and opens the lesson editor. Tap an activity chart point or streak dot to edit that day.
 
 ## Interface checks

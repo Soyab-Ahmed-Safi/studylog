@@ -28,7 +28,7 @@ nav a.sel svg{stroke-width:2.1}
 .card{border:1px solid #e8e9f2;border-radius:var(--edge);box-shadow:0 4px 16px #24204a04,0 1px 2px #26204704}
 .hero,.zen{color:white;background:#2d2566;position:relative;isolation:isolate;overflow:hidden;border:none}
 .hero{min-height:284px;padding:28px 30px;justify-content:flex-start;box-shadow:0 7px 20px #31256b17}
-.hero:before,.zen:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#211947f5 0%,#28225fc7 39%,#30266760 64%,transparent 82%),url(dusk.svg) 85% center/cover no-repeat;transition:transform .9s var(--spring)}
+.hero:before,.zen:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#211947f5 0%,#28225fc7 39%,#30266760 64%,transparent 82%),var(--landscape) 85% center/cover no-repeat;transition:transform .9s var(--spring)}
 .hero .cap{padding:6px 11px;font-weight:580;background:#ffffff20;color:white;font-size:12px;border:1px solid #ffffff26;text-transform:none;letter-spacing:.01em;border-radius:25px}
 .hero .tag{color:#f1eeff;border:0;padding:0;font-size:13px}
 .hero h2{font-size:clamp(27px,2.3vw,38px);font-weight:690;letter-spacing:-.045em;margin:20px 0 8px;max-width:78%;overflow-wrap:anywhere;text-shadow:0 2px 9px #1d155c55}
@@ -83,7 +83,7 @@ dialog::backdrop{background:#15133555;backdrop-filter:blur(8px)}
 @keyframes appear{from{opacity:0;translate:0 12px;scale:.975}}
 #toast{background:#26253d;border-radius:22px}
 .zen{padding:26px;text-align:center}
-.zen:before{background:linear-gradient(#15144260,#18144fac),url(dusk.svg) 80% center/cover}
+.zen:before{background:linear-gradient(#15144260,#18144fac),var(--landscape) 80% center/cover}
 .zen h2{margin:55px 0 0;overflow-wrap:anywhere}
 .zen .clock{font-size:clamp(38px,11vw,78px);margin:5px 0 50px}
 .zen .row{justify-content:center;margin-bottom:12px}
@@ -125,7 +125,7 @@ dialog::backdrop{background:#15133555;backdrop-filter:blur(8px)}
  .grid:not(.charts){grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr)}
  .hero{padding:19px}.hero p{max-width:90%}.hero .actions{gap:6px}.hero .step{gap:3px}
  .step button{width:30px;height:34px}
- .hero:before{background-image:linear-gradient(90deg,#211947f5,#28225fb0 65%,#30266740),url(dusk.svg)}
+ .hero:before{background-image:linear-gradient(90deg,#211947f5,#28225fb0 65%,#30266740),var(--landscape)}
  .timer{padding:17px}.timer .line{gap:4px}.timer .line h2{font-size:16px}
  .timer .buttons{gap:7px}.timer .buttons button{padding:9px}
  .kpi>.icon,.kpi>.ring{width:44px;height:44px}
@@ -138,7 +138,7 @@ dialog::backdrop{background:#15133555;backdrop-filter:blur(8px)}
  .head .meta{font-size:12px}.head h1{font-size:25px}
  .plans{padding:3px;border-radius:13px;gap:0}.plans button{display:flex;font-size:12px;padding:10px 9px}
  .hero{padding:20px;min-height:248px}
- .hero:before{background:linear-gradient(90deg,#211947ed,#28225fa8 54%,#30266712),linear-gradient(transparent 29%,#17134889 70%),url(dusk.svg) 89% center/cover}
+ .hero:before{background:linear-gradient(90deg,#211947ed,#28225fa8 54%,#30266712),linear-gradient(transparent 29%,#17134889 70%),var(--landscape) 89% center/cover}
  .hero .cap{font-size:11px;padding:5px 9px}.hero .tag{font-size:12px}
  .hero h2{margin:18px 0 8px;font-size:26px}.hero p{font-size:14px;max-width:95%;line-height:1.48}
  .hero .actions{padding-top:22px;gap:8px}
@@ -188,7 +188,7 @@ dialog::backdrop{background:#15133555;backdrop-filter:blur(8px)}
  .filters input{grid-column:1/-1}
  .filters select:only-of-type{grid-column:1/-1}
  .filters select{width:100%;padding-left:10px}
- .hero:before{background:linear-gradient(90deg,#211947e6,#28225f8c 53%,transparent 83%),linear-gradient(transparent 27%,#201846b8 49%,#17134355 80%),url(dusk.svg) 77% 71%/auto 140% no-repeat}
+ .hero:before{background:linear-gradient(90deg,#211947e6,#28225f8c 53%,transparent 83%),linear-gradient(transparent 27%,#201846b8 49%,#17134355 80%),var(--landscape) 77% 71%/auto 140% no-repeat}
  .hero p{max-width:88%}
  .mobile.headbar .row{gap:5px}
  .mobile button{min-width:36px}
@@ -198,4 +198,103 @@ dialog::backdrop{background:#15133555;backdrop-filter:blur(8px)}
  .strip h2{font-size:16px}
  .strip .desc{font-size:14px}
  .timer.running .beats{display:flex;height:22px}
+}
+
+/* Appearance is selected before the dashboard renders. */
+:root{
+ color-scheme:light;
+ --landscape:url("dusk.svg?v=1");
+ --track:#e9eaf3;--thumb:#fff;
+}
+.appearance{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.appearance>div{flex:1 1 300px}
+study-appearance{
+ position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ flex:none;padding:4px;background:var(--track);border-radius:16px;
+}
+#sidebar study-appearance{margin-top:12px}
+.appearance study-appearance{width:min(100%,300px)}
+study-appearance::before{
+ content:"";position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/3);z-index:-1;
+ border-radius:12px;background:var(--thumb);box-shadow:0 1px 5px #1215371a;
+ transition:transform .34s cubic-bezier(.22,.88,.26,1.08),background-color .24s;
+}
+study-appearance:has([value=dark]:checked)::before{transform:translateX(100%)}
+study-appearance:has([value=system]:checked)::before{transform:translateX(200%)}
+study-appearance label{
+ position:relative;justify-items:center;align-content:center;gap:3px;min-height:46px;
+ font-size:11px;font-weight:560;line-height:1.2;cursor:pointer;color:#565c77;border-radius:12px
+}
+study-appearance label:has(:checked){color:var(--green)}
+study-appearance label:has(:focus-visible){outline:3px solid #9186ff;outline-offset:1px}
+study-appearance input{position:absolute;z-index:1;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+study-appearance svg{pointer-events:none;width:17px;height:17px;transition:transform .34s var(--spring)}
+study-appearance label:active svg{transform:scale(.86)}
+study-appearance label:has(:checked) svg{transform:scale(1.08)}
+@media(min-width:1051px) and (max-height:890px){
+ #sidebar study-appearance{margin-top:9px}
+ #sidebar .group{margin-block:15px 5px}
+ #sidebar nav a{padding-block:7px}
+}
+@media(forced-colors:active){study-appearance label:has(:checked){outline:2px solid Highlight}}
+.flameicon{color:#bd600d;background:#fff1df}
+.clockicon{color:#8057c9;background:#f1ecff}
+html{background-color:var(--paper)}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --paper:#10111b;--ink:#f4f4ff;--sub:#afb3cc;--line:#35374b;
+ --green:#bbb2ff;--pale:#332e59;--track:#242639;--thumb:#42435f;
+ --panel:#1c1e2d;--field:#272a3c;--hover:#33354f;--secondary:#c4c7dc;
+ --landscape:url("dusk.svg?v=1#night");
+}
+[data-theme=dark] body{background-image:radial-gradient(ellipse at top right,#212043,transparent 48%)}
+[data-theme=dark] aside{background:#171825ed}
+[data-theme=dark] :is(nav a,.kpi .sub,.item p,.desc,study-appearance label:not(:has(:checked))){color:var(--secondary)}
+[data-theme=dark] nav a.sel{color:var(--green);background:var(--pale)}
+[data-theme=dark] .quick{background:#232537}
+[data-theme=dark] kbd{background:var(--panel)}
+[data-theme=dark] :is(.plans,.tabs){background:var(--track)}
+[data-theme=dark] :is(.plans,.tabs) button{color:var(--secondary)}
+[data-theme=dark] :is(.plans button[aria-pressed=true],.tabs button.selected){background:var(--thumb);color:var(--ink)}
+[data-theme=dark] .card:not(.hero),[data-theme=dark] dialog{
+ background:var(--panel);border-color:#2c2e41;box-shadow:0 4px 14px #00000013
+}
+[data-theme=dark] .card.strip{background:linear-gradient(115deg,var(--panel),#22243a)}
+[data-theme=dark] .hero:before,[data-theme=dark] .zen:before{background-blend-mode:multiply}
+[data-theme=dark] :is(input,select,textarea,option),[data-theme=dark] button:where(:not(.plain,.primary,.finish,.live,.dot,.card,.hero *,.plans *,.tabs *,.dock *)){
+ background-color:var(--field);border-color:var(--line);color:var(--ink)
+}
+[data-theme=dark] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23c4c7dc' fill='none' stroke-width='1.7'/%3E%3C/svg%3E")}
+[data-theme=dark] ::placeholder{color:#a6abc5}
+[data-theme=dark] :is(.item,.kpi):hover{border-color:#595385}
+[data-theme=dark] button:hover:where(:enabled:not(.primary,.hero *,.dot,.plans *,.tabs *,.dock *,.finish,.zen *)){background-color:var(--hover)}
+[data-theme=dark] .timer button:disabled{background:#252739;color:#9296ad;border-color:transparent}
+[data-theme=dark] .timer .pill:not(.on){background:var(--field);color:var(--secondary)}
+[data-theme=dark] :is(.timer .pill.on,.live,.item .checked,select.done){background-color:#163d39;color:#79e9bf}
+[data-theme=dark] .note{color:#85e8c4}
+[data-theme=dark] .warn{color:#ffc784}
+[data-theme=dark] .danger{color:#ffabb6}
+[data-theme=dark] .finish{color:#ffb5bf;background:#452535;border-color:#66354a}
+[data-theme=dark] .flameicon{color:#ffb567;background:#463025}
+[data-theme=dark] .clockicon{color:#c8aaff;background:#382c56}
+[data-theme=dark] .ring circle:first-child{stroke:#383b52}
+[data-theme=dark] .ring circle[stroke="#6558ed"]{stroke:#a398ff}
+[data-theme=dark] .ring circle[stroke="#149d97"]{stroke:#5ad6c3}
+[data-theme=dark] .chart text{fill:var(--sub)}
+[data-theme=dark] .chart path{stroke:var(--line)}
+[data-theme=dark] .chart :is(polyline,circle){stroke:#a397ff}
+[data-theme=dark] .chart circle{fill:var(--panel)}
+[data-theme=dark] :is(.bar,.dot:not(.checked),.legend i:not(.checked,.series)){background:#393c52}
+[data-theme=dark] :is(.bar div,.legend .series,.running .beats i){background:#a397ff}
+[data-theme=dark] :is(.dot.checked,i.checked){background:#36cd9e}
+[data-theme=dark] .dot.checked.today{box-shadow:inset 0 0 0 2px var(--panel)}
+[data-theme=dark] .dot:hover{box-shadow:0 0 0 3px #8578e1}
+[data-theme=dark] :is(.tip,#toast){background:#383952;color:white}
+[data-theme=dark] dialog::backdrop{background:#04051599}
+[data-theme=dark] .dock{background:#202235ed;border-color:#383a50;box-shadow:0 6px 35px #0005}
+[data-theme=dark] .dock .active{background:var(--pale)}
+@media(prefers-reduced-motion:no-preference){
+ .changing-theme :is(body,aside,.card,.dock,dialog,.plans,.tabs,button:not(.dot),select,input,textarea,.desc,.sub,small,nav a,study-appearance,study-appearance label){
+  transition:background-color .26s ease,color .21s ease,border-color .26s ease,transform .28s var(--spring)
+ }
 }
